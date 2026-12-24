@@ -1195,7 +1195,7 @@ Email: oki.dsgn@gmail.com
 
         .summary-hardware-text {
             position: absolute;
-            top: 66%;
+            top: 60%;
             left: 3%;
             width: 90%;
             color: white;
@@ -2250,7 +2250,7 @@ Email: oki.dsgn@gmail.com
             } else if (isLogoResizing) {
                 const dxPercent = (dx / rect.width) * 100;
                 logoState.width = logoStartWidth + dxPercent;
-                if (logoState.width < 5) logoState.width = 5;
+                if (logoState.width < 2) logoState.width = 2;
                 if (logoState.width > 90) logoState.width = 90;
             }
 
@@ -2777,7 +2777,9 @@ Email: oki.dsgn@gmail.com
         }
 
         function renderDraggableLogo(slideContainer, customPos = null) {
-            const pos = customPos || logoState;
+            const pos = customPos
+                ? { top: customPos.top, left: customPos.left, width: logoState.width }
+                : logoState;
 
             if (!globalClientLogo) {
                 const addLogoBtn = document.createElement('button');
@@ -3425,7 +3427,7 @@ Email: oki.dsgn@gmail.com
                     bgImg.src = (zCount === 1) ? 'images/itog.webp' : 'images/itogi.webp';
                     slideContainer.appendChild(bgImg);
 
-                    renderDraggableLogo(slideContainer, { top: 6, left: 73, width: 20 });
+                    renderDraggableLogo(slideContainer, { top: 6, left: 73 });
 
                     const company = document.getElementById('companyName').value || 'Ваша Компания';
                     const sHeader = document.createElement('div');
@@ -3589,16 +3591,16 @@ Email: oki.dsgn@gmail.com
                     totalText.innerHTML = `Итого стоимость для ${zCount} зон вещания на период с ${dates.start} по ${dates.end}${discountText} составит <b><span class="editable-highlight" onclick="editSpecificPrice('price1Value', event)">${formatPrice(grandTotalYear)} ${currency}</span></b>`;
                     slideContainer.appendChild(totalText);
 
-                    const summaryCommentDiv = createEditableComment('summaryComment', 'Добавить комментарий / условия...');
-                    summaryCommentDiv.style.top = '60%';
-                    slideContainer.appendChild(summaryCommentDiv);
-
                     if (includeHardware) {
                         const hardText = document.createElement('div');
                         hardText.className = 'summary-hardware-text';
                         hardText.innerHTML = `Стоимость ${hardwareQty} ${playerTypeName} с учетом скидки и объем составит <span class="editable-highlight" onclick="editHardwareCost()"><b>${formatPrice(hardCost)} ${currency}</b></span>`;
                         slideContainer.appendChild(hardText);
                     }
+
+                    const summaryCommentDiv = createEditableComment('summaryComment', 'Добавить комментарий / условия...');
+                    summaryCommentDiv.style.top = includeHardware ? '66%' : '60%';
+                    slideContainer.appendChild(summaryCommentDiv);
                     break;
             }
             adjustScale();
