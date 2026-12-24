@@ -664,16 +664,11 @@ Email: oki.dsgn@gmail.com
             display: none !important;
         }
 
-        .price-table {
-            position: absolute;
-            top: 50%;
-            left: 3%;
-            width:60%;
-            color: white;
-            border-collapse: collapse;
-            font-size: calc(9pt * var(--element-scale));
-            font-family: 'Inter', sans-serif;
-            transition: all var(--transition-medium);
+        .pdf-render-mode .preview-comment {
+            display: block !important;
+            color: #D9D9D9 !important;
+            visibility: visible !important;
+            opacity: 1 !important;
         }
         
         .price-table th, .price-table td {
@@ -2893,6 +2888,7 @@ Email: oki.dsgn@gmail.com
             const val = inputEl ? inputEl.value : '';
             const div = document.createElement('div');
             div.className = 'preview-comment';
+            div.dataset.commentInputId = inputId;
             if (val.trim() === '') {
                 div.classList.add('is-empty');
             }
@@ -2901,10 +2897,11 @@ Email: oki.dsgn@gmail.com
             div.textContent = val;
 
             div.addEventListener('input', function() {
+                const textVal = this.innerText;
                 if (inputEl) {
-                    inputEl.value = this.innerText;
+                    inputEl.value = textVal;
                 }
-                if (this.innerText.trim() === '') {
+                if (textVal.trim() === '') {
                     this.classList.add('is-empty');
                 } else {
                     this.classList.remove('is-empty');
@@ -3821,6 +3818,30 @@ Email: oki.dsgn@gmail.com
                 slideContent.style.transform = `scale(${scaleFactor})`;
                 slideContent.style.transformOrigin = 'top left';
 
+                // Синхронизируем комментарии и доп. текст из актуальных полей ввода перед рендером в PDF
+                slideContent.querySelectorAll('.preview-comment').forEach(commentNode => {
+                    const inputId = commentNode.dataset.commentInputId;
+                    const srcInput = inputId ? document.getElementById(inputId) : null;
+                    const textVal = srcInput ? srcInput.value : commentNode.innerText;
+                    commentNode.removeAttribute('contenteditable');
+                    commentNode.removeAttribute('data-placeholder');
+                    commentNode.textContent = textVal;
+                    if (!textVal || textVal.trim() === '') {
+                        commentNode.classList.add('is-empty');
+                        commentNode.style.display = 'none';
+                    } else {
+                        commentNode.classList.remove('is-empty');
+                        commentNode.style.display = 'block';
+                    }
+                });
+
+                const dopClone = slideContent.querySelector('.custom-dop-text');
+                if (dopClone) {
+                    const dopSrc = document.getElementById('dopText');
+                    dopClone.removeAttribute('contenteditable');
+                    dopClone.textContent = dopSrc ? dopSrc.value : dopClone.innerText;
+                }
+
                 tempContainer.innerHTML = '';
                 tempContainer.appendChild(slideContent);
                 
@@ -3905,7 +3926,7 @@ Email: oki.dsgn@gmail.com
                         if (id !== 'comment' && id !== 'premiumComment' && id !== 'videokpComment' && id !== 'summaryComment') {
                             updateCurrentSlide();
                         } else {
-                            const slideEl = document.querySelector('.preview-comment');
+                            const slideEl = document.querySelector(`.preview-comment[data-comment-input-id="${id}"]`);
                             if (slideEl) {
                                 slideEl.textContent = this.value;
                                 slideEl.classList.toggle('is-empty', this.value.trim() === '');
