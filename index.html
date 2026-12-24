@@ -1223,10 +1223,39 @@ Email: oki.dsgn@gmail.com
         .logo-wrapper:hover .resize-handle {
             display: block;
         }
+        .remove-logo-btn {
+            position: absolute;
+            width: 22px;
+            height: 22px;
+            background: #ff4d4f;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            top: -11px;
+            right: -11px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: bold;
+            line-height: 1;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+            z-index: 60;
+            transition: transform 0.15s ease, background-color 0.15s ease;
+        }
+        .remove-logo-btn:hover {
+            background: #ff7875;
+            transform: scale(1.1);
+        }
+        .logo-wrapper:hover .remove-logo-btn {
+            display: flex;
+        }
         .pdf-render-mode .logo-wrapper {
             outline: none !important;
         }
-        .pdf-render-mode .resize-handle {
+        .pdf-render-mode .resize-handle,
+        .pdf-render-mode .remove-logo-btn {
             display: none !important;
         }
 
@@ -2876,11 +2905,25 @@ Email: oki.dsgn@gmail.com
 
             wrapper.appendChild(clientLogoImg);
 
+            const removeBtn = document.createElement('button');
+            removeBtn.className = 'remove-logo-btn';
+            removeBtn.innerHTML = '&times;';
+            removeBtn.title = 'удалить';
+            removeBtn.onclick = (e) => {
+                e.stopPropagation();
+                e.preventDefault();
+                removeClientLogo();
+            };
+            wrapper.appendChild(removeBtn);
+
             const handle = document.createElement('div');
             handle.className = 'resize-handle';
             wrapper.appendChild(handle);
 
             wrapper.onmousedown = (e) => {
+                if (e.target === removeBtn) {
+                    return;
+                }
                 if (e.target === handle) {
                     isLogoResizing = true;
                 } else {
@@ -2897,6 +2940,18 @@ Email: oki.dsgn@gmail.com
             };
 
             slideContainer.appendChild(wrapper);
+        }
+
+        function removeClientLogo() {
+            globalClientLogo = null;
+            globalClientLogoWhite = null;
+            const fileInput = document.getElementById('popupClientLogoUpload');
+            if (fileInput) fileInput.value = '';
+            const linkInput = document.getElementById('logoLinkInput');
+            if (linkInput) linkInput.value = '';
+            const popupPreview = document.getElementById('popupLogoPreviewContainer');
+            if (popupPreview) popupPreview.innerHTML = '';
+            updateCurrentSlide();
         }
 
         function createEditableComment(inputId, placeholderText) {
