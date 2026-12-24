@@ -594,7 +594,7 @@ Email: oki.dsgn@gmail.com
             font-family: 'Inter', sans-serif;
             width: auto;
             min-width: 20%;
-            max-width: 75%;
+            max-width: 61%;
             display: block; 
             z-index: 10;
             box-shadow: none;
@@ -602,6 +602,38 @@ Email: oki.dsgn@gmail.com
             white-space: pre-wrap;
             word-wrap: break-word;
             cursor: text;
+        }
+        
+        .preview-comment:empty::before {
+            content: attr(data-placeholder);
+            color: rgba(217, 217, 217, 0.45);
+            font-style: italic;
+        }
+
+        .preview-comment:hover, .preview-comment:focus {
+            outline: 1px dashed rgba(255, 255, 255, 0.35);
+            padding: calc(3pt * var(--element-scale)) calc(6pt * var(--element-scale));
+            margin-left: calc(-6pt * var(--element-scale));
+        }
+
+        .preview-comment.is-empty {
+            background-color: transparent;
+            border: none;
+            box-shadow: none;
+        }
+
+        .pdf-render-mode .preview-comment.is-empty,
+        .pdf-render-mode .preview-comment {
+            outline: none !important;
+            background-color: transparent !important;
+        }
+
+        .pdf-render-mode .preview-comment.is-empty::before {
+            content: "" !important;
+        }
+
+        .pdf-render-mode .preview-comment {
+            display: block !important;
         }
         
         .preview-comment:empty::before {
@@ -1516,11 +1548,6 @@ Email: oki.dsgn@gmail.com
                             <option value="images/korol-rb.webp" data-region="rb" data-link="https://app.zvuk-b2b.by/register?promocode=korol">Валерия Король (RB)</option>
                             <option value="images/zasimovich-rb.webp" data-region="rb" data-link="https://app.zvuk-b2b.by/register?promocode=zasimovich">Засимович Инна (RB)</option>
                         </select>
-                    </div>
-
-                    <div id="personalPhoneContainer">
-                        <label class="menu-label">Добавить номер:</label>
-                        <input class="zvuk-input" type="text" id="personalPhone" placeholder="Введите номер телефона">
                     </div>
                     
                     <div class="radio-group">
@@ -3034,14 +3061,8 @@ Email: oki.dsgn@gmail.com
                     managerLink.appendChild(managerImg);
                     slideContainer.appendChild(managerLink);
                     
-                    if (document.getElementById('personalPhone').value) {
-                        const phoneDiv = document.createElement('div');
-                        phoneDiv.className = 'preview-phone';
-                        phoneDiv.textContent = document.getElementById('personalPhone').value;
-                        slideContainer.appendChild(phoneDiv);
-                    }
-                    
                     const commentDiv = createEditableComment('comment', 'Добавить комментарий / условия...');
+                    commentDiv.style.maxWidth = '61%';
                     slideContainer.appendChild(commentDiv);
 
                     if (priceFormat === '1') {
@@ -3380,11 +3401,12 @@ Email: oki.dsgn@gmail.com
                     slideContainer.appendChild(bgImg);
                     
                     const iconLinks = [
-                        { url: 'https://google.com', left: '15%' },
-                        { url: 'https://apple.com', left: '30%' },
-                        { url: 'https://huawei.com', left: '45%' },
-                        { url: 'https://windows.com', left: '60%' },
-                        { url: 'https://rutube.com', left: '75%' }
+                        { url: '#turnon-link-1', left: '66%' },
+                        { url: '#turnon-link-2', left: '71%' },
+                        { url: '#turnon-link-3', left: '76%' },
+                        { url: '#turnon-link-4', left: '81%' },
+                        { url: '#turnon-link-5', left: '86%' },
+                        { url: '#turnon-link-6', left: '91%' }
                     ];
 
                     iconLinks.forEach(item => {
@@ -3394,8 +3416,10 @@ Email: oki.dsgn@gmail.com
                         link.className = 'concept-link-area';
                         link.style.bottom = '5%';
                         link.style.left = item.left;
-                        link.style.width = '10%';
-                        link.style.height = '10%';
+                        link.style.width = '4%';
+                        link.style.height = '7.1%';
+                        link.style.border = '1px dashed rgba(255, 255, 255, 0.25)';
+                        link.style.borderRadius = '4px';
                         slideContainer.appendChild(link);
                     });
                     break;
@@ -3859,7 +3883,7 @@ Email: oki.dsgn@gmail.com
             });
 
             const inputsToUpdate = [
-                'banner', 'logos', 'manager', 'personalPhone', 'price1Value', 
+                'banner', 'logos', 'manager', 'price1Value', 
                 'price3Value1', 'price3Value2', 'price3Value3', 'comment', 
                 'priceBanner', 'instructionBanner', 'dopBanner', 'dopText', 'playlist', 'premiumPrice1', 
                 'premiumPrice2', 'premiumComment', 'videokpPrice', 'videokpComment', 'summaryComment',
