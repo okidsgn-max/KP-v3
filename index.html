@@ -510,8 +510,6 @@ Email: oki.dsgn@gmail.com
 
         .add-logo-btn {
             position: absolute;
-            top: 5%;
-            left: 17%;
             background-color: var(--primary);
             color: white;
             border: none;
@@ -583,22 +581,23 @@ Email: oki.dsgn@gmail.com
             transition: all var(--transition-medium);
         }
         
+        /* Комментарии без изумрудной подложки */
         .preview-comment {
             position: absolute;
             left: 3%;
-            background-color: #00B399;
-            color: white;
-            padding: calc(4.5pt * var(--element-scale)) calc(9pt * var(--element-scale));
-            border-radius: calc(6pt * var(--element-scale));
-            font-weight: 500;
-            font-size: calc(9pt * var(--element-scale));
+            background-color: transparent;
+            color: #D9D9D9;
+            padding: calc(3pt * var(--element-scale)) 0;
+            border-radius: calc(4pt * var(--element-scale));
+            font-weight: 400;
+            font-size: calc(9.5pt * var(--element-scale));
             font-family: 'Inter', sans-serif;
             width: auto;
-            min-width: 15%;
-            max-width: 60%;
+            min-width: 20%;
+            max-width: 75%;
             display: block; 
             z-index: 10;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            box-shadow: none;
             outline: none;
             white-space: pre-wrap;
             word-wrap: break-word;
@@ -607,14 +606,26 @@ Email: oki.dsgn@gmail.com
         
         .preview-comment:empty::before {
             content: attr(data-placeholder);
-            color: rgba(255, 255, 255, 0.7);
+            color: rgba(217, 217, 217, 0.45);
             font-style: italic;
         }
 
+        .preview-comment:hover, .preview-comment:focus {
+            outline: 1px dashed rgba(255, 255, 255, 0.35);
+            padding: calc(3pt * var(--element-scale)) calc(6pt * var(--element-scale));
+            margin-left: calc(-6pt * var(--element-scale));
+        }
+
         .preview-comment.is-empty {
-            background-color: rgba(0, 179, 152, 0.35);
-            border: 1px dashed rgba(255, 255, 255, 0.6);
+            background-color: transparent;
+            border: none;
             box-shadow: none;
+        }
+
+        .pdf-render-mode .preview-comment.is-empty,
+        .pdf-render-mode .preview-comment {
+            outline: none !important;
+            background-color: transparent !important;
         }
 
         .pdf-render-mode .preview-comment.is-empty {
@@ -1497,7 +1508,6 @@ Email: oki.dsgn@gmail.com
                             <option value="images/dobrolyubov-ent.webp" data-region="ru" data-link="https://app.zvuk-b2b.com/register?promocode=dobrolyubov">Сергей Добролюбов</option>
                             <option value="images/kirillova-ent.webp" data-region="ru" data-link="https://app.zvuk-b2b.com/register?promocode=kirillova">Татьяна Кириллова</option>
                             
-                            
                             <option value="images/grigoryev-kz.webp" data-region="kz" data-link="https://app.zvuk-b2b.com/register?promocode=grigoryev">Сергей Григорьев (KZ)</option>
                             <option value="images/antakova-kz.webp" data-region="kz" data-link="https://app.zvuk-b2b.com/register?promocode=antakova">Алина Антакова (KZ)</option>
                             <option value="images/schepochkina-kz.webp" data-region="kz" data-link="https://app.zvuk-b2b.com/register?promocode=schepochkina">Анастасия Щепочкина (KZ)</option>
@@ -2105,46 +2115,21 @@ Email: oki.dsgn@gmail.com
         */
 
         // Защита от копирования и просмотра исходного кода
-        document.addEventListener('contextmenu', event => event.preventDefault()); // Блокировка правой кнопки мыши
+        document.addEventListener('contextmenu', event => event.preventDefault());
         
         document.addEventListener('keydown', function(e) {
-            // F12
-            if (e.keyCode === 123) {
-                e.preventDefault();
-            }
-            // Ctrl+Shift+I (Инструменты разработчика)
-            if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
-                e.preventDefault();
-            }
-            // Ctrl+Shift+J (Консоль)
-            if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
-                e.preventDefault();
-            }
-            // Ctrl+Shift+C (Inspect Element)
-            if (e.ctrlKey && e.shiftKey && e.keyCode === 67) {
-                e.preventDefault();
-            }
-            // Ctrl+U (Просмотр исходного кода)
-            if (e.ctrlKey && e.keyCode === 85) {
-                e.preventDefault();
-            }
-            // Ctrl+S (Сохранить как)
-            if (e.ctrlKey && e.keyCode === 83) {
+            if (e.keyCode === 123 || (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 74 || e.keyCode === 67)) || (e.ctrlKey && (e.keyCode === 85 || e.keyCode === 83))) {
                 e.preventDefault();
             }
         });
 
-        // Блокировка перетаскивания изображений (чтобы нельзя было вытащить картинки на рабочий стол)
         document.addEventListener('dragstart', function(e) {
             if(e.target.tagName === 'IMG') {
                 e.preventDefault();
             }
         });
 
-        // Инициализация jsPDF
         const { jsPDF } = window.jspdf;
-        
-        // Массив для хранения слайдов
         const slides = []; 
         
         let bannerLinks = {
@@ -2214,7 +2199,6 @@ Email: oki.dsgn@gmail.com
         let globalClientLogoWhite = null;
         let isLogoInverted = true; 
         let currentRegion = 'ru';
-        
         let ghostSlideType = null;
 
         let logoState = { top: 5, left: 17, width: 20 }; 
@@ -2228,80 +2212,22 @@ Email: oki.dsgn@gmail.com
         let activeLogoWrapper = null;
 
         const categoryKeywordMap = [
-            {
-                keys: ['фитнес', 'тренажерный', 'спортзал', 'fitness', 'gym', 'crossfit', 'йога', 'единоборств', 'функциональные тренировки', 'stretching', 'pilates', 'sport', 'trainer', 'workout', 'абонемент', 'зал', 'тренировка', 'растяжка', 'пилатес', 'бассейн', 'swimming', 'pool', 'coach', 'wellness', 'спа-зона', 'персональный тренер', 'групповые программы', 'cycle', 'сайкл','тренеры', 'фитнес-клуб'],
-                logo: 'images/fitnesslogo.webp',
-            },
-            {
-                keys: ['пекарня', 'хлеб', 'булочная', 'bakery', 'выпечка', 'круассан', 'bread', 'croissant', 'pastry', 'flour', 'cake', 'pie', 'bun', 'baking', 'торт', 'пирог', 'булка', 'кондитерская', 'десерт', 'сладости', 'свежий хлеб', 'печь'],
-                logo: 'images/pekarnilogo.webp' 
-            },
-            {
-                keys: ['салон красоты', 'маникюр', 'beauty', 'парикмахерская', 'стрижка', 'окрашивание', 'nail', 'hair', 'salon', 'manicure', 'pedicure', 'eyebrows', 'lashes', 'makeup', 'spa', 'massage', 'педикюр', 'брови', 'ресницы', 'визаж', 'спа', 'массаж', 'косметолог', 'эпиляция', 'лазер', 'шугаринг', 'botox', 'кератин', 'укладка'],
-                logo: 'images/beautylogo.webp'
-            },
-            {
-                keys: ['кофе', 'кофейня', 'coffee', 'капучино', 'бариста', 'barista', 'cappuccino', 'latte', 'espresso', 'bean', 'cafe', 'латте', 'эспрессо', 'зерно', 'завтрак', 'кофе с собой', 'раф', 'мокка', 'кофемашина', 'обжарка'],
-                logo: 'images/coffeelogo.webp'
-            },
-            {
-                keys: ['бургер', 'фастфуд', 'шаурма', 'fast food', 'фри', 'бистро', 'burger', 'fries', 'nuggets', 'shawarma', 'doner', 'hotdog', 'street food', 'картошка', 'наггетсы', 'донер', 'хот-дог', 'стритфуд', 'гиро', 'кебаб'],
-                logo: 'images/fastfoodlogo.webp'
-            },
-            {
-                keys: ['суши', 'роллы', 'sushi', 'wok', 'roll', 'sashimi', 'wasabi', 'ginger', 'salmon', 'eel', 'rice', 'сашими', 'васаби', 'имбирь', 'лосось', 'угорь', 'рис', 'вок', 'паназия', 'сеты', 'филадельфия', 'калифорния', 'том ям', 'поке'],
-                logo: 'images/sushilogo.webp'
-            },
-            {
-                keys: ['пицца', 'pizza', 'пиццерия', 'pepperoni', 'margarita', 'dough', 'cheese', 'slice', 'пепперони', 'маргарита', 'тесто', 'сыр', 'кусок', 'италия', 'italian', 'четыре сыра', 'доставка пиццы'],
-                logo: 'images/pizzalogo.webp'
-            },
-            {
-                keys: ['ресторан', 'restaurant', 'банкет', 'кухня', 'шеф', 'ужин', 'menu', 'chef', 'wine', 'dining', 'dish', 'gourmet', 'меню', 'вино', 'блюдо', 'авторская кухня', 'гастропаб', 'стейк', 'морепродукты', 'устрицы', 'бар', 'bar', 'cocktail', 'коктейль'],
-                logo: 'images/cafe&restaurantlogo.webp'
-            },
-            {
-                keys: ['одежда', 'fashion', 'магазин', 'бутик', 'платья', 'style', 'dress', 'shirt', 'pants', 'shoes', 'boutique', 'wear', 'collection', 'мода', 'стиль', 'платье', 'рубашка', 'брюки', 'обувь', 'коллекция', 'бренд', 'шопинг', 'одежды', 'lookbook', 'аксессуары', 'сумки'],
-                logo: 'images/clotheslogo.webp'
-            },
-            {
-                keys: ['барбер', 'barber', 'бритье', 'shave', 'beard', 'fade', 'cut', 'mens', 'борода', 'мужская', 'мужские стрижки', 'опасная бритва'],
-                logo: 'images/barberlogo.webp'
-            },
-            {
-                keys: ['отель', 'гостиница', 'hotel', 'хостел', 'номер', 'room', 'booking', 'hostel', 'inn', 'accommodation', 'бронирование', 'проживание', 'ресепшн', 'check-in', 'выезд', 'заезд', 'апартаменты'],
-                logo: 'images/hotellogo.webp'
-            },
-            {
-                keys: ['азс', 'заправка', 'бензин', 'fuel', 'gas', 'petrol', 'oil', 'station', 'топливо', 'масло', 'дизель', '95', '92', 'заправить'],
-                logo: 'images/azslogo.webp'
-            },
-            {
-                keys: ['детский', 'kids', 'игрушки', 'развлечения', 'child', 'toy', 'game', 'park', 'playground', 'baby', 'school', 'kindergarten', 'дети', 'ребенок', 'игрушка', 'игра', 'парк', 'площадка', 'малыш', 'школа', 'сад', 'развивающий', 'центр', 'аниматор', 'день рождения'],
-                logo: 'images/kidslogo.webp'
-            },
-            {
-                keys: ['застройщик', 'жк', 'квартира', 'дом', 'недвижимость', 'ипотека', 'developer', 'building', 'apartment', 'flat', 'house', 'estate', 'новостройка', 'жилой комплекс', 'метр', 'планировка'],
-                logo: 'images/nlogo.webp'
-            },
-            {
-                keys: ['торговый центр', 'тц', 'трк', 'молл', 'mall', 'center', 'shopping', 'gallery', 'галерея', 'магазины', 'фудкорт', 'кинотеатр', 'парковка'],
-                logo: 'images/tclogo.webp'
-            },
-            {
-                keys: [
-                    'автодилер', 'автосалон', 'lada', 'hyundai', 'kia', 'toyota', 
-                    'nissan', 'renault', 'volkswagen', 'skoda', 'bmw', 'mercedes', 'audi', 'lexus', 
-                    'volvo', 'mazda', 'geely', 'haval', 'chery', 'exeed', 'omoda', 'tank', 'jetour', 
-                    'jaecoo', 'moskvich', 'uaz', 'gaz', 'belgee', 'solaris', 'creta', 'rio', 'polo', 
-                    'rapid', 'camry', 'rav4', 'tiguan', 'sportage', 'tucson', 'duster', 'vesta', 
-                    'granta', 'niva', 'largus', 'тест-драйв', 'test drive', 'test-drive', 'конфигуратор', 
-                    'модельный ряд', 'model range', 'купить автомобиль', 'пробегом', 'trade-in', 'трейд-ин',
-                    'sedan', 'suv', 'crossover', 'седан', 'кроссовер', 'внедорожник', 'service', 'сервис', 'запчасти',
-                    'автомобиль'
-                ],
-                logo: 'images/autologo.webp'
-            }
+            { keys: ['фитнес', 'тренажерный', 'спортзал', 'fitness', 'gym', 'crossfit', 'йога', 'единоборств', 'функциональные тренировки', 'stretching', 'pilates', 'sport', 'trainer', 'workout', 'абонемент', 'зал', 'тренировка', 'растяжка', 'пилатес', 'бассейн', 'swimming', 'pool', 'coach', 'wellness', 'спа-зона', 'персональный тренер', 'групповые программы', 'cycle', 'сайкл','тренеры', 'фитнес-клуб'], logo: 'images/fitnesslogo.webp' },
+            { keys: ['пекарня', 'хлеб', 'булочная', 'bakery', 'выпечка', 'круассан', 'bread', 'croissant', 'pastry', 'flour', 'cake', 'pie', 'bun', 'baking', 'торт', 'пирог', 'булка', 'кондитерская', 'десерт', 'сладости', 'свежий хлеб', 'печь'], logo: 'images/pekarnilogo.webp' },
+            { keys: ['салон красоты', 'маникюр', 'beauty', 'парикмахерская', 'стрижка', 'окрашивание', 'nail', 'hair', 'salon', 'manicure', 'pedicure', 'eyebrows', 'lashes', 'makeup', 'spa', 'massage', 'педикюр', 'брови', 'ресницы', 'визаж', 'спа', 'массаж', 'косметолог', 'эпиляция', 'лазер', 'шугаринг', 'botox', 'кератин', 'укладка'], logo: 'images/beautylogo.webp' },
+            { keys: ['кофе', 'кофейня', 'coffee', 'капучино', 'бариста', 'barista', 'cappuccino', 'latte', 'espresso', 'bean', 'cafe', 'латте', 'эспрессо', 'зерно', 'завтрак', 'кофе с собой', 'раф', 'мокка', 'кофемашина', 'обжарка'], logo: 'images/coffeelogo.webp' },
+            { keys: ['бургер', 'фастфуд', 'шаурма', 'fast food', 'фри', 'бистро', 'burger', 'fries', 'nuggets', 'shawarma', 'doner', 'hotdog', 'street food', 'картошка', 'наггетсы', 'донер', 'хот-дог', 'стритфуд', 'гиро', 'кебаб'], logo: 'images/fastfoodlogo.webp' },
+            { keys: ['суши', 'роллы', 'sushi', 'wok', 'roll', 'sashimi', 'wasabi', 'ginger', 'salmon', 'eel', 'rice', 'сашими', 'васаби', 'имбирь', 'лосось', 'угорь', 'рис', 'вок', 'паназия', 'сеты', 'филадельфия', 'калифорния', 'том ям', 'поке'], logo: 'images/sushilogo.webp' },
+            { keys: ['пицца', 'pizza', 'пиццерия', 'pepperoni', 'margarita', 'dough', 'cheese', 'slice', 'пепперони', 'маргарита', 'тесто', 'сыр', 'кусок', 'италия', 'italian', 'четыре сыра', 'доставка пиццы'], logo: 'images/pizzalogo.webp' },
+            { keys: ['ресторан', 'restaurant', 'банкет', 'кухня', 'шеф', 'ужин', 'menu', 'chef', 'wine', 'dining', 'dish', 'gourmet', 'меню', 'вино', 'блюдо', 'авторская кухня', 'гастропаб', 'стейк', 'морепродукты', 'устрицы', 'бар', 'bar', 'cocktail', 'коктейль'], logo: 'images/cafe&restaurantlogo.webp' },
+            { keys: ['одежда', 'fashion', 'магазин', 'бутик', 'платья', 'style', 'dress', 'shirt', 'pants', 'shoes', 'boutique', 'wear', 'collection', 'мода', 'стиль', 'платье', 'рубашка', 'брюки', 'обувь', 'коллекция', 'бренд', 'шопинг', 'одежды', 'lookbook', 'аксессуары', 'сумки'], logo: 'images/clotheslogo.webp' },
+            { keys: ['барбер', 'barber', 'бритье', 'shave', 'beard', 'fade', 'cut', 'mens', 'борода', 'мужская', 'мужские стрижки', 'опасная бритва'], logo: 'images/barberlogo.webp' },
+            { keys: ['отель', 'гостиница', 'hotel', 'хостел', 'номер', 'room', 'booking', 'hostel', 'inn', 'accommodation', 'бронирование', 'проживание', 'ресепшн', 'check-in', 'выезд', 'заезд', 'апартаменты'], logo: 'images/hotellogo.webp' },
+            { keys: ['азс', 'заправка', 'бензин', 'fuel', 'gas', 'petrol', 'oil', 'station', 'топливо', 'масло', 'дизель', '95', '92', 'заправить'], logo: 'images/azslogo.webp' },
+            { keys: ['детский', 'kids', 'игрушки', 'развлечения', 'child', 'toy', 'game', 'park', 'playground', 'baby', 'school', 'kindergarten', 'дети', 'ребенок', 'игрушка', 'игра', 'парк', 'площадка', 'малыш', 'школа', 'сад', 'развивающий', 'центр', 'аниматор', 'день рождения'], logo: 'images/kidslogo.webp' },
+            { keys: ['застройщик', 'жк', 'квартира', 'дом', 'недвижимость', 'ипотека', 'developer', 'building', 'apartment', 'flat', 'house', 'estate', 'новостройка', 'жилой комплекс', 'метр', 'планировка'], logo: 'images/nlogo.webp' },
+            { keys: ['торговый центр', 'тц', 'трк', 'молл', 'mall', 'center', 'shopping', 'gallery', 'галерея', 'магазины', 'фудкорт', 'кинотеатр', 'парковка'], logo: 'images/tclogo.webp' },
+            { keys: ['автодилер', 'автосалон', 'lada', 'hyundai', 'kia', 'toyota', 'nissan', 'renault', 'volkswagen', 'skoda', 'bmw', 'mercedes', 'audi', 'lexus', 'volvo', 'mazda', 'geely', 'haval', 'chery', 'exeed', 'omoda', 'tank', 'jetour', 'jaecoo', 'moskvich', 'uaz', 'gaz', 'belgee', 'solaris', 'creta', 'rio', 'polo', 'rapid', 'camry', 'rav4', 'tiguan', 'sportage', 'tucson', 'duster', 'vesta', 'granta', 'niva', 'largus', 'тест-драйв', 'test drive', 'test-drive', 'конфигуратор', 'модельный ряд', 'model range', 'купить автомобиль', 'пробегом', 'trade-in', 'трейд-ин', 'sedan', 'suv', 'crossover', 'седан', 'кроссовер', 'внедорожник', 'service', 'сервис', 'запчасти', 'автомобиль'], logo: 'images/autologo.webp' }
         ];
 
         document.addEventListener('mousemove', (e) => {
@@ -2599,7 +2525,6 @@ Email: oki.dsgn@gmail.com
         async function convertImageToBase64(url) {
             try {
                 if (url.startsWith('data:')) return url;
-
                 const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
                 const response = await fetch(proxyUrl);
                 if (!response.ok) throw new Error('Network response was not ok');
@@ -2611,7 +2536,6 @@ Email: oki.dsgn@gmail.com
                     reader.readAsDataURL(blob);
                 });
             } catch (e) {
-                console.error('Ошибка конвертации через первый прокси:', e);
                 try {
                     const proxyUrl2 = `https://corsproxy.io/?url=${encodeURIComponent(url)}`;
                     const response2 = await fetch(proxyUrl2);
@@ -2623,7 +2547,6 @@ Email: oki.dsgn@gmail.com
                         reader.readAsDataURL(blob2);
                     });
                 } catch(e2) {
-                    console.error('Ошибка конвертации через второй прокси:', e2);
                     return url; 
                 }
             }
@@ -2638,7 +2561,6 @@ Email: oki.dsgn@gmail.com
 
             const btn = document.getElementById('logoLinkBtn');
             const originalBtnText = btn.textContent;
-            
             btn.textContent = 'загрузка...';
             btn.disabled = true;
 
@@ -2656,7 +2578,6 @@ Email: oki.dsgn@gmail.com
                 } 
                 
                 btn.textContent = 'поиск логотипа...';
-
                 const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`;
                 const response = await fetch(proxyUrl);
                 const data = await response.json();
@@ -2671,7 +2592,6 @@ Email: oki.dsgn@gmail.com
                 if (data.contents) {
                     const parser = new DOMParser();
                     const doc = parser.parseFromString(data.contents, 'text/html');
-                    
                     let logoSrc = null;
                     const logoSelectors = [
                         '.logo img', 'header .logo img', '[class*="logo"] img',
@@ -2698,7 +2618,6 @@ Email: oki.dsgn@gmail.com
                                 logoSrc = urlObj.origin + logoSrc;
                             }
                         }
-                        
                         const b64 = await convertImageToBase64(logoSrc);
                         setClientLogo(b64);
                     } else {
@@ -2708,11 +2627,9 @@ Email: oki.dsgn@gmail.com
                             setClientLogo(b64);
                         } catch(e) {}
                     }
-
                     analyzeSiteContent(doc, url);
                 }
             } catch (e) {
-                console.error('Ошибка при анализе сайта:', e);
                 try {
                      let cleanUrl = inputVal.trim();
                      if (!/^https?:\/\//i.test(cleanUrl) && !cleanUrl.startsWith('data:')) cleanUrl = 'https://' + cleanUrl;
@@ -2732,18 +2649,10 @@ Email: oki.dsgn@gmail.com
             const description = doc.querySelector('meta[name="description"]')?.content.toLowerCase() || '';
             const keywords = doc.querySelector('meta[name="keywords"]')?.content.toLowerCase() || '';
             const ogDescription = doc.querySelector('meta[property="og:description"]')?.content.toLowerCase() || '';
-            
-            const headers = Array.from(doc.querySelectorAll('h1, h2, h3, h4, h5, h6'))
-                                .map(h => h.innerText.toLowerCase()).join(' ');
-            
-            const navText = Array.from(doc.querySelectorAll('nav, header, .menu, a, button'))
-                                .map(el => el.innerText.toLowerCase()).join(' ');
-
+            const headers = Array.from(doc.querySelectorAll('h1, h2, h3, h4, h5, h6')).map(h => h.innerText.toLowerCase()).join(' ');
+            const navText = Array.from(doc.querySelectorAll('nav, header, .menu, a, button')).map(el => el.innerText.toLowerCase()).join(' ');
             const bodyText = doc.body.innerText.toLowerCase().substring(0, 10000); 
-            
-            const urlString = url.toLowerCase();
-            const fullText = `${urlString} ${title} ${description} ${keywords} ${ogDescription} ${headers} ${navText} ${bodyText}`;
-            
+            const fullText = `${url.toLowerCase()} ${title} ${description} ${keywords} ${ogDescription} ${headers} ${navText} ${bodyText}`;
             analyzeCategoryText(fullText); 
         }
         
@@ -2777,20 +2686,16 @@ Email: oki.dsgn@gmail.com
         }
 
         window.editSpecificPrice = function(inputId, event) {
-            if (event) {
-                event.stopPropagation();
-            }
+            if (event) event.stopPropagation();
             const inputEl = document.getElementById(inputId);
             if(inputEl) {
                 const newVal = prompt("Введите новую стоимость:", inputEl.value);
                 if (newVal !== null && !isNaN(newVal) && newVal.trim() !== '') {
                     inputEl.value = newVal;
-                    
                     if (inputId === 'devicePriceAndroid') document.getElementById('summaryDevicePriceAndroid').value = newVal;
                     if (inputId === 'devicePricePri') document.getElementById('summaryDevicePricePri').value = newVal;
                     if (inputId === 'summaryDevicePriceAndroid') document.getElementById('devicePriceAndroid').value = newVal;
                     if (inputId === 'summaryDevicePricePri') document.getElementById('devicePricePri').value = newVal;
-
                     inputEl.dispatchEvent(new Event('input'));
                     if (typeof updatePlayerPrices === 'function') updatePlayerPrices();
                     updateCurrentSlide();
@@ -2806,14 +2711,9 @@ Email: oki.dsgn@gmail.com
             const now = new Date(); 
             const end = new Date(now);
             end.setMonth(end.getMonth() + months);
-            
             const pad = (n) => n.toString().padStart(2, '0');
             const formatDate = (d) => `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
-            
-            return {
-                start: formatDate(now),
-                end: formatDate(end)
-            };
+            return { start: formatDate(now), end: formatDate(end) };
         }
 
         function generateWhiteLogo(src) {
@@ -2824,13 +2724,11 @@ Email: oki.dsgn@gmail.com
                 img.onload = () => {
                     let w = img.width || 800;
                     let h = img.height || 800;
-                    
                     if (w < 1000 && w > 0) {
                         const ratio = 1000 / w;
                         w = 1000;
                         h = h * ratio;
                     }
-                    
                     const canvas = document.createElement('canvas');
                     canvas.width = w;
                     canvas.height = h;
@@ -2852,9 +2750,16 @@ Email: oki.dsgn@gmail.com
             
             const popupPreviewContainer = document.getElementById('popupLogoPreviewContainer');
             const previewHTML = logoSrc ? `<img src="${logoSrc}" style="max-height: 40px; border: 1px solid var(--border); border-radius: 4px; object-fit: contain; filter: invert(1);">` : '';
-            
             if (popupPreviewContainer) popupPreviewContainer.innerHTML = previewHTML;
             
+            if (slides.length > 0 && currentSlideIndex >= 0) {
+                const currentType = slides[currentSlideIndex].type;
+                if (currentType === 'general' || currentType === 'summary') {
+                    updateCurrentSlide();
+                    return;
+                }
+            }
+
             const existingGeneralIndex = slides.findIndex(s => s.type === 'general');
             if (existingGeneralIndex !== -1) {
                 if (currentSlideIndex !== existingGeneralIndex) {
@@ -2869,11 +2774,15 @@ Email: oki.dsgn@gmail.com
             }
         }
 
-        function renderDraggableLogo(slideContainer) {
+        function renderDraggableLogo(slideContainer, customPos = null) {
+            const pos = customPos || logoState;
+
             if (!globalClientLogo) {
                 const addLogoBtn = document.createElement('button');
                 addLogoBtn.className = 'add-logo-btn';
                 addLogoBtn.textContent = '+ Добавить лого клиента';
+                addLogoBtn.style.top = pos.top + '%';
+                addLogoBtn.style.left = pos.left + '%';
                 addLogoBtn.onclick = (e) => {
                     e.stopPropagation();
                     openLogoPopup();
@@ -2884,9 +2793,9 @@ Email: oki.dsgn@gmail.com
 
             const wrapper = document.createElement('div');
             wrapper.className = 'logo-wrapper';
-            wrapper.style.left = logoState.left + '%';
-            wrapper.style.top = logoState.top + '%';
-            wrapper.style.width = logoState.width + '%';
+            wrapper.style.left = pos.left + '%';
+            wrapper.style.top = pos.top + '%';
+            wrapper.style.width = pos.width + '%';
             
             const clientLogoImg = document.createElement('img');
             clientLogoImg.id = 'clientLogo';
@@ -2921,9 +2830,7 @@ Email: oki.dsgn@gmail.com
             wrapper.appendChild(handle);
 
             wrapper.onmousedown = (e) => {
-                if (e.target === removeBtn) {
-                    return;
-                }
+                if (e.target === removeBtn) return;
                 if (e.target === handle) {
                     isLogoResizing = true;
                 } else {
@@ -2963,7 +2870,7 @@ Email: oki.dsgn@gmail.com
                 div.classList.add('is-empty');
             }
             div.contentEditable = true;
-            div.setAttribute('data-placeholder', placeholderText || 'Добавить комментарий...');
+            div.setAttribute('data-placeholder', placeholderText || 'Добавить комментарий / условия...');
             div.textContent = val;
 
             div.addEventListener('input', function() {
@@ -3001,7 +2908,7 @@ Email: oki.dsgn@gmail.com
             }
 
             updateCurrencyLabels(); 
-            const { currency, bgImage, mainLogo, domainSuffix, region } = getRegionInfo();
+            const { currency, bgImage, mainLogo, domainSuffix } = getRegionInfo();
 
             slideContainer.innerHTML = '';
             
@@ -3134,7 +3041,7 @@ Email: oki.dsgn@gmail.com
                         slideContainer.appendChild(phoneDiv);
                     }
                     
-                    const commentDiv = createEditableComment('comment', 'Добавить комментарий...');
+                    const commentDiv = createEditableComment('comment', 'Добавить комментарий / условия...');
                     slideContainer.appendChild(commentDiv);
 
                     if (priceFormat === '1') {
@@ -3360,7 +3267,7 @@ Email: oki.dsgn@gmail.com
                     premiumPriceDiv2.textContent = formatPrice(document.getElementById('premiumPrice2').value) + ` ${currency}`; 
                     slideContainer.appendChild(premiumPriceDiv2);
                     
-                    const premiumCommentDiv = createEditableComment('premiumComment', 'Добавить комментарий...');
+                    const premiumCommentDiv = createEditableComment('premiumComment', 'Добавить комментарий / условия...');
                     premiumCommentDiv.style.bottom = '5%'; 
                     premiumCommentDiv.style.left = '3%';
                     slideContainer.appendChild(premiumCommentDiv);
@@ -3496,8 +3403,6 @@ Email: oki.dsgn@gmail.com
                 case 'videokp':
                     bgImg.src = 'images/atmvieo.webp';
                     slideContainer.appendChild(bgImg);
-                    
-                    renderDraggableLogo(slideContainer);
 
                     const videoPriceDiv = document.createElement('div');
                     videoPriceDiv.className = 'preview-price editable-highlight';
@@ -3506,7 +3411,7 @@ Email: oki.dsgn@gmail.com
                     videoPriceDiv.textContent = formatPrice(document.getElementById('videokpPrice').value) + ` ${currency}/мес.`;
                     slideContainer.appendChild(videoPriceDiv);
                     
-                    const videoCommentDiv = createEditableComment('videokpComment', 'Добавить комментарий...');
+                    const videoCommentDiv = createEditableComment('videokpComment', 'Добавить комментарий / условия...');
                     videoCommentDiv.style.top = '72%';
                     slideContainer.appendChild(videoCommentDiv);
                     break;
@@ -3516,6 +3421,8 @@ Email: oki.dsgn@gmail.com
                     bgImg.src = (zCount === 1) ? 'images/itog.webp' : 'images/itogi.webp';
                     slideContainer.appendChild(bgImg);
 
+                    renderDraggableLogo(slideContainer, { top: 6, left: 73, width: 20 });
+
                     const company = document.getElementById('companyName').value || 'Ваша Компания';
                     const sHeader = document.createElement('div');
                     sHeader.className = 'summary-header';
@@ -3523,9 +3430,7 @@ Email: oki.dsgn@gmail.com
                     slideContainer.appendChild(sHeader);
 
                     const promoType = document.querySelector('input[name="promoType"]:checked') ? document.querySelector('input[name="promoType"]:checked').value : 'none';
-
                     const onePrice = parseInt(document.getElementById('price1Value').value) || 0;
-                    
                     const includeHardware = document.getElementById('summaryIncludeHardware').checked;
                     const hardwareQty = parseInt(document.getElementById('summaryHardwareQty').value) || 4;
                     const playerType = document.querySelector('input[name="playerType"]:checked').value;
@@ -3540,15 +3445,12 @@ Email: oki.dsgn@gmail.com
                         playerTypeName = 'PRI плееров';
                     }
                     const hardCost = hardwareQty * unitPrice;
-                    
                     let vatSuffix = 'в т.ч. НДС 22%'; 
                     
                     const hasPremium = slides.some(s => s.type === 'premium');
                     const premiumCost = hasPremium ? (parseInt(document.getElementById('premiumPrice1').value) || 0) : 0;
-                    
                     const hasVideo = slides.some(s => s.type === 'videokp');
                     const videoCost = hasVideo ? (parseInt(document.getElementById('videokpPrice').value) || 0) : 0;
-
                     const manualName = document.getElementById('summaryManualName').value.trim();
                     const manualCost = parseInt(document.getElementById('summaryManualPrice').value) || 0;
 
@@ -3570,17 +3472,14 @@ Email: oki.dsgn@gmail.com
                     }
 
                     const dates = getSummaryDates(monthsTotal);
-
                     let musicYearTotal = Math.round((onePrice * zCount) * multiplier);
                     let premiumYearTotal = Math.round(premiumCost * multiplier);
                     let videoYearTotal = Math.round(videoCost * multiplier);
                     let manualYearTotal = Math.round(manualCost * multiplier);
-                    
                     const grandTotalYear = musicYearTotal + premiumYearTotal + videoYearTotal + manualYearTotal;
 
                     const table = document.createElement('table');
                     table.className = 'summary-table';
-                    
                     let rowsHtml = '';
 
                     if (zCount === 1) {
@@ -3626,9 +3525,7 @@ Email: oki.dsgn@gmail.com
                                     <th>Стоимость за 1 зон ${periodText} с ${dates.start} по ${dates.end}, ${currency} ${vatSuffix}</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                ${rowsHtml}
-                            </tbody>
+                            <tbody>${rowsHtml}</tbody>
                         `;
                     } else {
                         rowsHtml += `
@@ -3639,7 +3536,6 @@ Email: oki.dsgn@gmail.com
                                 <td><span class="editable-highlight" onclick="editSpecificPrice('price1Value', event)">${formatPrice(musicYearTotal)}</span></td>
                             </tr>
                         `;
-
                         if (hasPremium) {
                             rowsHtml += `
                                 <tr>
@@ -3650,7 +3546,6 @@ Email: oki.dsgn@gmail.com
                                 </tr>
                             `;
                         }
-
                         if (hasVideo) {
                             rowsHtml += `
                                 <tr>
@@ -3661,7 +3556,6 @@ Email: oki.dsgn@gmail.com
                                 </tr>
                             `;
                         }
-                        
                         if (manualName && manualCost > 0) {
                             rowsHtml += `
                                 <tr>
@@ -3672,7 +3566,6 @@ Email: oki.dsgn@gmail.com
                                 </tr>
                             `;
                         }
-
                         table.innerHTML = `
                             <thead>
                                 <tr>
@@ -3682,9 +3575,7 @@ Email: oki.dsgn@gmail.com
                                     <th>Стоимость за <span class="editable-highlight" onclick="editSummaryZones()">${zCount}</span> зон ${periodText} с ${dates.start} по ${dates.end}, ${currency} ${vatSuffix}</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                ${rowsHtml}
-                            </tbody>
+                            <tbody>${rowsHtml}</tbody>
                         `;
                     }
                     slideContainer.appendChild(table);
@@ -3694,7 +3585,7 @@ Email: oki.dsgn@gmail.com
                     totalText.innerHTML = `Итого стоимость для ${zCount} зон вещания на период с ${dates.start} по ${dates.end}${discountText} составит <b><span class="editable-highlight" onclick="editSpecificPrice('price1Value', event)">${formatPrice(grandTotalYear)} ${currency}</span></b>`;
                     slideContainer.appendChild(totalText);
 
-                    const summaryCommentDiv = createEditableComment('summaryComment', 'Добавить комментарий...');
+                    const summaryCommentDiv = createEditableComment('summaryComment', 'Добавить комментарий / условия...');
                     summaryCommentDiv.style.top = '60%';
                     slideContainer.appendChild(summaryCommentDiv);
 
@@ -3704,20 +3595,16 @@ Email: oki.dsgn@gmail.com
                         hardText.innerHTML = `Стоимость ${hardwareQty} ${playerTypeName} с учетом скидки и объем составит <span class="editable-highlight" onclick="editHardwareCost()"><b>${formatPrice(hardCost)} ${currency}</b></span>`;
                         slideContainer.appendChild(hardText);
                     }
-
                     break;
             }
-            
             adjustScale();
         }
         
         function adjustScale() {
             const previewPage = document.getElementById('currentSlide');
             if (!previewPage) return;
-            
             const baseWidth = 1200; 
             const currentWidth = previewPage.offsetWidth;
-            
             const scale = currentWidth / baseWidth;
             previewPage.style.setProperty('--element-scale', scale);
         }
@@ -3732,15 +3619,12 @@ Email: oki.dsgn@gmail.com
                 return;
             }
             if (index < 1 || index > slides.length) return;
-            
             ghostSlideType = null;
-            
             currentSlideIndex = index - 1;
             document.querySelectorAll('.slide-number').forEach((btn, i) => {
                 btn.classList.toggle('active', i === currentSlideIndex);
             });
             updateCurrentSlide();
-            
             if (slides[currentSlideIndex]) {
                 syncSidebar(slides[currentSlideIndex].type);
             }
@@ -3757,9 +3641,7 @@ Email: oki.dsgn@gmail.com
                 showRestrictionPopup();
                 return;
             }
-            
             ghostSlideType = null;
-
             const existingSlideIndex = slides.findIndex(slide => slide.type === type);
             if (existingSlideIndex !== -1) {
                 showSlide(existingSlideIndex + 1);
@@ -3770,29 +3652,7 @@ Email: oki.dsgn@gmail.com
                 }
                 return;
             }
-            let newSlide;
-            switch(type) {
-                case 'general': newSlide = { type: 'general' }; break;
-                case 'pricing': newSlide = { type: 'pricing' }; break;
-                case 'instruction': newSlide = { type: 'instruction' }; break;
-                case 'dop': newSlide = { type: 'dop' }; break;
-                case 'app': newSlide = { type: 'app' }; break;
-                case 'creative': newSlide = { type: 'creative' }; break;
-                case 'playlist': newSlide = { type: 'playlist' }; break;
-                case 'partner': newSlide = { type: 'partner' }; break;
-                case 'premium': newSlide = { type: 'premium' }; break;
-                case 'bprofile': newSlide = { type: 'bprofile' }; break;
-                case 'event': newSlide = { type: 'event' }; break;
-                case 'artist': newSlide = { type: 'artist' }; break;
-                case 'concept': newSlide = { type: 'concept' }; break;
-                case 'web': newSlide = { type: 'web' }; break;
-                case 'videokp': newSlide = { type: 'videokp' }; break;
-                case 'devices': newSlide = { type: 'devices' }; break;
-                case 'turnon': newSlide = { type: 'turnon' }; break;
-                case 'summary': newSlide = { type: 'summary' }; break;
-                default: return;
-            }
-            
+            let newSlide = { type };
             if (type === 'web') {
                 const conceptIndex = slides.findIndex(s => s.type === 'concept');
                 if (conceptIndex !== -1) slides.splice(conceptIndex + 1, 0, newSlide);
@@ -3816,24 +3676,19 @@ Email: oki.dsgn@gmail.com
             } else {
                  slides.push(newSlide);
             }
-
             updateSlideNumbers();
-            const newIndex = slides.indexOf(newSlide);
-            showSlide(newIndex + 1);
+            showSlide(slides.indexOf(newSlide) + 1);
         }
         
         function removeSlide(type) {
             const indexToRemove = slides.findIndex(slide => slide.type === type);
             if (indexToRemove > -1) {
                 slides.splice(indexToRemove, 1);
-                
                 if (slides.length === 0) {
                     currentSlideIndex = -1;
                     updateCurrentSlide(); 
                 } else {
-                    if (currentSlideIndex >= slides.length) {
-                        currentSlideIndex = slides.length - 1; 
-                    }
+                    if (currentSlideIndex >= slides.length) currentSlideIndex = slides.length - 1; 
                     showSlide(currentSlideIndex + 1); 
                 }
                 updateSlideNumbers();
@@ -3852,7 +3707,6 @@ Email: oki.dsgn@gmail.com
                 number.addEventListener('dragstart', handleDragStart);
                 number.addEventListener('dragover', handleDragOver);
                 number.addEventListener('drop', handleDrop);
-                number.addEventListener('dragend', handleDragEnter); 
                 number.addEventListener('dragend', handleDragEnd);
                 number.addEventListener('dragenter', handleDragEnter);
                 number.addEventListener('dragleave', handleDragLeave);
@@ -3865,11 +3719,7 @@ Email: oki.dsgn@gmail.com
             draggedSlideIndex = parseInt(e.target.dataset.index);
             e.target.classList.add('dragging');
         }
-        
-        function handleDragOver(e) {
-            e.preventDefault();
-        }
-        
+        function handleDragOver(e) { e.preventDefault(); }
         function handleDrop(e) {
             e.preventDefault();
             const targetIndex = parseInt(e.target.dataset.index);
@@ -3880,30 +3730,18 @@ Email: oki.dsgn@gmail.com
                 updateSlideNumbers();
                 updateCurrentSlide();
             }
-             e.target.classList.remove('drop-target', 'dragging');
+            e.target.classList.remove('drop-target', 'dragging');
         }
-        
-        function handleDragEnd(e) {
-            document.querySelectorAll('.slide-number').forEach(el => {
-                el.classList.remove('dragging', 'drop-target');
-            });
+        function handleDragEnd() {
+            document.querySelectorAll('.slide-number').forEach(el => el.classList.remove('dragging', 'drop-target'));
             draggedSlideIndex = null;
         }
-        
         function handleDragEnter(e) {
             const targetIndex = parseInt(e.target.dataset.index);
-            if (draggedSlideIndex !== null && draggedSlideIndex !== targetIndex) {
-                e.target.classList.add('drop-target');
-            }
+            if (draggedSlideIndex !== null && draggedSlideIndex !== targetIndex) e.target.classList.add('drop-target');
         }
-        
-        function handleDragLeave(e) {
-            e.target.classList.remove('drop-target');
-        }
-        
-        function formatPrice(price) {
-            return String(price).replace(/\B(?=(\d{3})+(?!\d))/g, ' ');
-        }
+        function handleDragLeave(e) { e.target.classList.remove('drop-target'); }
+        function formatPrice(price) { return String(price).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
         
         function getFileName() {
             const managerSelect = document.getElementById('manager');
@@ -3917,7 +3755,6 @@ Email: oki.dsgn@gmail.com
                 alert('Нет слайдов для сохранения в PDF.');
                 return;
             }
-
             const popup = document.getElementById('pdf-popup');
             popup.classList.add('loading');
             const blurOverlay = document.querySelector('.blur-overlay');
@@ -3936,7 +3773,6 @@ Email: oki.dsgn@gmail.com
             document.body.appendChild(tempContainer);
             
             const originalSlideIndex = currentSlideIndex; 
-            
             const onScreenSlide = document.getElementById('currentSlide');
             let onScreenWidth = onScreenSlide.offsetWidth;
             let onScreenHeight = onScreenSlide.offsetHeight;
@@ -3946,28 +3782,18 @@ Email: oki.dsgn@gmail.com
                 onScreenWidth = previewWrapper.offsetWidth; 
                 onScreenHeight = onScreenWidth * (9 / 16);
             }
-            
             const scaleFactor = 1920 / onScreenWidth;
 
             for (let i = 0; i < slides.length; i++) {
                 showSlide(i + 1); 
-                
                 const slideContent = document.getElementById('currentSlide').cloneNode(true);
-                
-                if (window.innerWidth <= 768) {
-                    slideContent.classList.add('pdf-render-mode');
-                }
                 slideContent.classList.add('pdf-render-mode');
-
                 slideContent.style.transform = 'none';
-                slideContent.classList.remove('zoomed');
-                slideContent.classList.remove('ghost-mode'); 
+                slideContent.classList.remove('zoomed', 'ghost-mode'); 
                 slideContent.style.opacity = '1';
                 slideContent.style.margin = '0'; 
-                
                 slideContent.style.width = onScreenWidth + 'px';
                 slideContent.style.height = onScreenHeight + 'px';
-                
                 slideContent.style.transform = `scale(${scaleFactor})`;
                 slideContent.style.transformOrigin = 'top left';
 
@@ -3975,35 +3801,17 @@ Email: oki.dsgn@gmail.com
                 tempContainer.appendChild(slideContent);
                 
                 const images = tempContainer.querySelectorAll('img');
-                const promises = Array.from(images).map(img => {
-                    if (!img.complete) {
-                        return new Promise(resolve => { img.onload = img.onerror = resolve; });
-                    }
-                    return Promise.resolve();
-                });
-                await Promise.all(promises);
+                await Promise.all(Array.from(images).map(img => img.complete ? Promise.resolve() : new Promise(r => { img.onload = img.onerror = r; })));
                 await new Promise(resolve => setTimeout(resolve, 300));
 
-                const canvas = await html2canvas(tempContainer, {
-                    width: 1920,
-                    height: 1080,
-                    scale: 1,
-                    logging: false,
-                    useCORS: true,
-                    letterRendering: true
-                });
-
+                const canvas = await html2canvas(tempContainer, { width: 1920, height: 1080, scale: 1, logging: false, useCORS: true, letterRendering: true });
                 const imgData = canvas.toDataURL('image/jpeg', 0.95);
-                
                 if (i > 0) pdf.addPage([1920, 1080], 'landscape');
-                
                 pdf.addImage(imgData, 'JPEG', 0, 0, 1920, 1080);
-                
                 addLinksToPDF(pdf, slideContent, i, scaleFactor);
             }
             
             showSlide(originalSlideIndex + 1);
-            
             document.body.removeChild(tempContainer);
             pdf.save(fileName);
             
@@ -4017,41 +3825,24 @@ Email: oki.dsgn@gmail.com
         function addLinksToPDF(pdf, slideContent, pageIndex, scaleFactor) {
             pdf.setPage(pageIndex + 1);
             const links = slideContent.querySelectorAll('a');
-            
-            const getTrueOffset = (element) => {
-                let top = 0, left = 0;
-                let current = element;
-                while(current && current !== slideContent) {
-                    top += current.offsetTop;
-                    left += current.offsetLeft;
-                    current = current.offsetParent;
-                }
+            const getTrueOffset = (el) => {
+                let top = 0, left = 0, cur = el;
+                while(cur && cur !== slideContent) { top += cur.offsetTop; left += cur.offsetLeft; cur = cur.offsetParent; }
                 return { top, left };
             };
-
             links.forEach(link => {
                 if (!link.href || link.href.trim() === '' || link.href.endsWith('#')) return;
-
                 const offset = getTrueOffset(link);
-                
-                const x = offset.left * scaleFactor;
-                const y = offset.top * scaleFactor;
-                const width = link.offsetWidth * scaleFactor;
-                const height = link.offsetHeight * scaleFactor;
-                
+                const x = offset.left * scaleFactor, y = offset.top * scaleFactor;
+                const width = link.offsetWidth * scaleFactor, height = link.offsetHeight * scaleFactor;
                 if (width > 0 && height > 0) {
-                    try {
-                        pdf.link(x, y, width, height, { url: link.href });
-                    } catch (e) {
-                        console.error('Ошибка при добавлении ссылки:', e, {url: link.href, x, y, width, height});
-                    }
+                    try { pdf.link(x, y, width, height, { url: link.href }); } catch (e) {}
                 }
             });
         }
 
         const syncInputs = (id1, id2) => {
-            const el1 = document.getElementById(id1);
-            const el2 = document.getElementById(id2);
+            const el1 = document.getElementById(id1), el2 = document.getElementById(id2);
             if(el1 && el2) {
                 el1.addEventListener('input', () => { el2.value = el1.value; updatePlayerPrices(); updateCurrentSlide(); });
                 el2.addEventListener('input', () => { el1.value = el2.value; updatePlayerPrices(); updateCurrentSlide(); });
@@ -4066,6 +3857,7 @@ Email: oki.dsgn@gmail.com
                 let text = option.textContent.replace(/Статистика\s*/i, '').trim();
                 option.textContent = text.charAt(0).toUpperCase() + text.slice(1);
             });
+
             const inputsToUpdate = [
                 'banner', 'logos', 'manager', 'personalPhone', 'price1Value', 
                 'price3Value1', 'price3Value2', 'price3Value3', 'comment', 
@@ -4078,6 +3870,7 @@ Email: oki.dsgn@gmail.com
                 'summaryManualPrice', 'devicePriceAndroid', 'devicePricePri',
                 'summaryDevicePriceAndroid', 'summaryDevicePricePri'
             ];
+
             inputsToUpdate.forEach(id => {
                 const element = document.getElementById(id);
                 if (element) {
@@ -4085,60 +3878,48 @@ Email: oki.dsgn@gmail.com
                         if (id === 'devicePriceAndroid' || id === 'devicePricePri' || id === 'summaryDevicePriceAndroid' || id === 'summaryDevicePricePri') {
                             updatePlayerPrices();
                         }
-                        updateCurrentSlide();
-                        if (id === 'manager') {
-                            updateSectionAvailability();
+                        if (id !== 'comment' && id !== 'premiumComment' && id !== 'videokpComment' && id !== 'summaryComment') {
+                            updateCurrentSlide();
+                        } else {
+                            const slideEl = document.querySelector('.preview-comment');
+                            if (slideEl) {
+                                slideEl.textContent = this.value;
+                                slideEl.classList.toggle('is-empty', this.value.trim() === '');
+                            }
                         }
+                        if (id === 'manager') updateSectionAvailability();
                     });
                 }
             });
 
             document.getElementById('banner').addEventListener('change', function() {
-                const generalVal = this.value; 
-                
                 const priceSelect = document.getElementById('priceBanner');
-                const option = priceSelect.querySelector(`option[value="${generalVal}"]`);
-                
-                if (option) {
-                    priceSelect.value = generalVal;
-                }
+                if (priceSelect.querySelector(`option[value="${this.value}"]`)) priceSelect.value = this.value;
             });
 
-            document.getElementById('logoInvert').addEventListener('change', function() {
-                document.getElementById('popupLogoInvert').checked = this.checked;
-                updateCurrentSlide();
-            });
-
-            document.getElementById('popupLogoInvert').addEventListener('change', function() {
-                updateCurrentSlide();
-            });
+            document.getElementById('popupLogoInvert').addEventListener('change', () => updateCurrentSlide());
 
             document.getElementById('logos').addEventListener('change', function() {
-                const selectedOption = this.options[this.selectedIndex];
-                const bannerValue = selectedOption.getAttribute('data-banner');
+                const bannerValue = this.options[this.selectedIndex].getAttribute('data-banner');
                 if (bannerValue) {
                     const bannerSelect = document.getElementById('banner');
                     bannerSelect.value = bannerValue;
                     bannerSelect.dispatchEvent(new Event('change'));
                 }
             });
+
             document.getElementById('companyName').addEventListener('input', function() {
                 if(slides[currentSlideIndex] && slides[currentSlideIndex].type === 'summary') updateCurrentSlide();
             });
 
-            const handleLogoFileChange = (event) => {
+            document.getElementById('popupClientLogoUpload').addEventListener('change', function(event) {
                 const file = event.target.files[0];
                 if (file) {
                     const reader = new FileReader();
-                    reader.onload = function(e) {
-                        setClientLogo(e.target.result);
-                    };
+                    reader.onload = (e) => setClientLogo(e.target.result);
                     reader.readAsDataURL(file);
                 }
-            };
-
-            document.getElementById('clientLogoUpload').addEventListener('change', handleLogoFileChange);
-            document.getElementById('popupClientLogoUpload').addEventListener('change', handleLogoFileChange);
+            });
 
             const managerSelect = document.getElementById('manager');
             const managerSearch = document.getElementById('manager-search');
@@ -4146,8 +3927,7 @@ Email: oki.dsgn@gmail.com
 
             const updateManagerSearchOptions = () => {
                 managerOptionsContainer.innerHTML = '';
-                const options = Array.from(managerSelect.options);
-                options.forEach(option => {
+                Array.from(managerSelect.options).forEach(option => {
                     if (option.getAttribute('data-region') === currentRegion) {
                         const optionDiv = document.createElement('div');
                         optionDiv.classList.add('option');
@@ -4165,42 +3945,29 @@ Email: oki.dsgn@gmail.com
                 updateManagerSearchOptions();
                 managerOptionsContainer.style.display = 'block';
                 managerSearch.value = ''; 
-                const customOptions = managerOptionsContainer.querySelectorAll('.option');
-                customOptions.forEach(option => option.style.display = '');
+                managerOptionsContainer.querySelectorAll('.option').forEach(o => o.style.display = '');
             });
 
             managerSearch.addEventListener('blur', () => {
                 setTimeout(() => {
                     managerOptionsContainer.style.display = 'none';
-                    if (!managerSearch.value) {
-                         managerSearch.value = managerSelect.options[managerSelect.selectedIndex].text;
-                    }
+                    if (!managerSearch.value) managerSearch.value = managerSelect.options[managerSelect.selectedIndex].text;
                 }, 150);
             });
 
             managerSearch.addEventListener('input', () => {
                 const filter = managerSearch.value.toLowerCase();
-                const customOptions = managerOptionsContainer.querySelectorAll('.option');
-                customOptions.forEach(option => {
+                managerOptionsContainer.querySelectorAll('.option').forEach(option => {
                     const nameMatch = option.textContent.toLowerCase().includes(filter);
                     const numberMatch = option.dataset.number && option.dataset.number.includes(filter);
-
-                    if (nameMatch || numberMatch) {
-                        option.style.display = '';
-                    } else {
-                        option.style.display = 'none';
-                    }
+                    option.style.display = (nameMatch || numberMatch) ? '' : 'none';
                 });
             });
 
             managerOptionsContainer.addEventListener('mousedown', (e) => {
                 if (e.target.classList.contains('option')) {
-                    const selectedText = e.target.textContent;
-                    const selectedValue = e.target.dataset.value;
-
-                    managerSearch.value = selectedText;
-                    managerSelect.value = selectedValue;
-                    
+                    managerSearch.value = e.target.textContent;
+                    managerSelect.value = e.target.dataset.value;
                     managerSelect.dispatchEvent(new Event('change'));
                     managerOptionsContainer.style.display = 'none';
                 }
@@ -4208,15 +3975,9 @@ Email: oki.dsgn@gmail.com
 
             updateSlideNumbers();
             updatePlayerPrices();
-            
-            if (slides.length > 0) {
-                showSlide(1); 
-            } else {
-                updateCurrentSlide();
-            }
-            if (document.querySelector('.menu-header')) {
-                document.querySelector('.menu-header').click();
-            }
+            if (slides.length > 0) showSlide(1); 
+            else updateCurrentSlide();
+            if (document.querySelector('.menu-header')) document.querySelector('.menu-header').click();
         });
     </script>
 </body>
