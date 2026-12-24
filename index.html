@@ -187,6 +187,20 @@ Email: oki.dsgn@gmail.com
             border-color: var(--primary);
         }
 
+        .popup-content-dark input[type="file"]::-webkit-file-upload-button {
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            font-size: 13px;
+            border-radius: 6px;
+            padding: 6px 12px;
+            cursor: pointer;
+            transition: all var(--transition-medium);
+            border: none;
+            background-color: var(--primary);
+            color: white;
+            margin-right: 12px;
+        }
+
         .popup-buttons {
             display: flex;
             gap: 10px;
@@ -494,15 +508,31 @@ Email: oki.dsgn@gmail.com
             transition: all var(--transition-medium);
         }
 
-        .romance-overlay {
+        .add-logo-btn {
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            pointer-events: none;
-            z-index: 15;
+            top: 5%;
+            left: 17%;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: calc(6pt * var(--element-scale));
+            padding: calc(6pt * var(--element-scale)) calc(12pt * var(--element-scale));
+            font-size: calc(10pt * var(--element-scale));
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            cursor: pointer;
+            z-index: 40;
+            box-shadow: 0 4px 12px rgba(0, 179, 152, 0.35);
+            transition: all 0.2s ease;
+        }
+
+        .add-logo-btn:hover {
+            background-color: var(--primary-hover);
+            transform: scale(1.03);
+        }
+
+        .pdf-render-mode .add-logo-btn {
+            display: none !important;
         }
         
         .preview-price {
@@ -564,14 +594,31 @@ Email: oki.dsgn@gmail.com
             font-size: calc(9pt * var(--element-scale));
             font-family: 'Inter', sans-serif;
             width: auto;
+            min-width: 15%;
             max-width: 60%;
-            display: none; 
+            display: block; 
             z-index: 10;
             box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            outline: none;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            cursor: text;
         }
         
-        .preview-comment.visible {
-            display: block;
+        .preview-comment:empty::before {
+            content: attr(data-placeholder);
+            color: rgba(255, 255, 255, 0.7);
+            font-style: italic;
+        }
+
+        .preview-comment.is-empty {
+            background-color: rgba(0, 179, 152, 0.35);
+            border: 1px dashed rgba(255, 255, 255, 0.6);
+            box-shadow: none;
+        }
+
+        .pdf-render-mode .preview-comment.is-empty {
+            display: none !important;
         }
 
         .price-table {
@@ -724,6 +771,7 @@ Email: oki.dsgn@gmail.com
             box-sizing: border-box;
             transition: all var(--transition-medium);
             margin-bottom: 16px;
+            font-family: 'Inter', sans-serif;
         }
         
         .zvuk-select:hover, .zvuk-input:hover {
@@ -910,45 +958,6 @@ Email: oki.dsgn@gmail.com
             transform: translateY(0);
             box-shadow: 0 0px 0px rgba(0,0,0,0.05);
         }
-
-        .zvuk-button--ai {
-            background: linear-gradient(135deg, #1A1D1F 0%, #2b2b2b 100%);
-            color: #00B398;
-            border: 1px solid #00B398;
-            font-weight: 600;
-            position: relative;
-            overflow: hidden;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-        }
-        
-        .zvuk-button--ai:hover {
-            background: linear-gradient(135deg, #2b2b2b 0%, #3d435c 100%);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(0,179,152,0.2);
-            color: #04C9B0;
-        }
-
-        .zvuk-button--ai img {
-            width: 18px;
-            height: 18px;
-        }
-
-        .zvuk-button--snow {
-            background-color: #ffeef2;
-            color: #d6336c;
-            border: 1px solid #ffdeeb;
-            margin-bottom: 16px;
-            width: 100%;
-            justify-content: center;
-            gap: 8px;
-        }
-        
-        .zvuk-button--snow:hover {
-            background-color: #fcc2d7;
-        }
         
         .slide-buttons {
             display: flex;
@@ -987,6 +996,45 @@ Email: oki.dsgn@gmail.com
             font-weight: 500;
         }
 
+        .custom-dop-text {
+            position: absolute;
+            top: 35%;
+            left: 3%;
+            color: white;
+            font-weight: 300;
+            width: 60%;
+            line-height: 1.3;
+            font-size: calc(12pt * var(--element-scale));
+            font-family: 'Inter', sans-serif;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            outline: none;
+            z-index: 10;
+            min-height: 20%;
+            padding: calc(4pt * var(--element-scale));
+            border-radius: calc(4pt * var(--element-scale));
+            cursor: text;
+        }
+
+        .custom-dop-text:empty::before {
+            content: "Введите дополнительный текст...";
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .custom-dop-text:hover, .custom-dop-text:focus {
+            background-color: rgba(255, 255, 255, 0.05);
+            outline: 1px dashed rgba(0, 179, 152, 0.6);
+        }
+
+        .pdf-render-mode .custom-dop-text {
+            outline: none !important;
+            background-color: transparent !important;
+        }
+        
+        .pdf-render-mode .custom-dop-text:empty::before {
+            content: "";
+        }
+
         .custom-select-wrapper {
             position: relative;
             margin-bottom: 16px;
@@ -1022,7 +1070,7 @@ Email: oki.dsgn@gmail.com
             color: var(--primary);
         }
         
-        #clientLogoPreviewContainer {
+        #popupLogoPreviewContainer {
             background-color: #2b2b2b;
             padding: 10px;
             border-radius: 4px;
@@ -1129,7 +1177,7 @@ Email: oki.dsgn@gmail.com
 
         .summary-hardware-text {
             position: absolute;
-            top: 60%;
+            top: 66%;
             left: 3%;
             width: 90%;
             color: white;
@@ -1308,31 +1356,6 @@ Email: oki.dsgn@gmail.com
                     <span class="toggle-button">+</span>
                 </div>
                 <div class="menu-content">
-                    
-                    <!-- ПОДРАЗДЕЛ "ЛОГОТИП КЛИЕНТА" -->
-                    <div class="menu-section">
-                        <div class="menu-header" onclick="toggleMenu(this, 'clientLogoSection')">
-                            <span class="menu-section-header">Логотип клиента</span>
-                            <span class="toggle-button">+</span>
-                        </div>
-                        <div class="menu-content">
-                            <label class="menu-label">Загрузите логотип клиента</label>
-                            <input class="zvuk-input" type="file" id="clientLogoUpload" accept="image/png, image/jpeg, image/svg+xml, image/webp">
-                            <div id="clientLogoPreviewContainer"></div>
-                            
-                            <div style="margin-top: 10px; margin-bottom: 16px; display: flex; align-items: center;">
-                                <input type="checkbox" id="logoInvert" checked style="width: auto; margin-right: 8px; cursor: pointer;">
-                                <label for="logoInvert" style="font-size: 14px; color: var(--text-secondary); cursor: pointer; user-select: none;">Инвертировать (белый)</label>
-                            </div>
-
-                            <div class="logo-link-trigger" onclick="openLogoLinkPopup()">или укажите ссылку на лого</div>
-
-                            <button class="zvuk-button zvuk-button--snow" onclick="toggleRomance()">
-                                ❤️ Романтическая атмосфера
-                            </button>
-                        </div>
-                    </div>
-                    
                     <!-- НАСТРОЙКИ ОБЩЕГО СЛАЙДА -->
                     <label class="menu-label">Логотипы клиентов:</label>
                     <select class="zvuk-select" id="logos">
@@ -1532,13 +1555,13 @@ Email: oki.dsgn@gmail.com
                     <label class="menu-label">Комментарий:</label>
                     <input class="zvuk-input" type="text" id="comment" placeholder="Введите комментарий">
                     
-                    <label class="menu-label">Баннер (дочерний):</label>
+                    <label class="menu-label">Баннер:</label>
                     <select class="zvuk-select" id="priceBanner">
-                       <option value="images/base.webp" selected>Базовый</option>
+                        <option value="images/base.webp" selected>Базовый</option>
                         <option value="images/action.webp">Акция</option>
                         <option value="images/alldevice.webp">Девайсы</option>
                         <option value="images/play.webp">Плеер</option>
-                         <option value="images/prime.webp" selected>Сберпрайм</option>
+                        <option value="images/prime.webp" selected>Сберпрайм</option>
                         <option value="images/sbbeauty.webp">Салон красоты</option>
                         <option value="images/sbbeauty-laser.webp">Салон лазерной эпиляции</option>
                         <option value="images/sbbeauty-nail.webp">Маникюрный салон</option>
@@ -1549,7 +1572,7 @@ Email: oki.dsgn@gmail.com
                         <option value="images/sbluxrest.webp">Ресторан#2</option>
                         <option value="images/sbrest.webp">Дорогой ресторан</option>
                         <option value="images/sbcafe.webp">Кафе</option>
-                        <option value="images/sbcafe.webp">Кофейня</option>
+                        <option value="images/sbcoshop.webp">Кофейня</option>
                         <option value="images/sbbakery.webp">Пекарня</option>
                         <option value="images/sbfastfood.webp">Фастфуд</option>
                         <option value="images/sbgrill.webp">Грильбар</option>                        
@@ -1592,7 +1615,7 @@ Email: oki.dsgn@gmail.com
                         <option value="images/action.webp">Акция</option>
                         <option value="images/alldevice.webp">Девайсы</option>
                         <option value="images/play.webp">Плеер</option>
-                         <option value="images/prime.webp" selected>Сберпрайм</option>
+                        <option value="images/prime.webp" selected>Сберпрайм</option>
                         <option value="images/sbbeauty.webp">Салон красоты</option>
                         <option value="images/sbbeauty-laser.webp">Салон лазерной эпиляции</option>
                         <option value="images/sbbeauty-nail.webp">Маникюрный салон</option>
@@ -1600,8 +1623,7 @@ Email: oki.dsgn@gmail.com
                         <option value="images/sbstom.webp">Стоматология</option>
                         <option value="images/sbcowork.webp">Коворкинг</option>
                         <option value="images/sbrest.webp">Ресторан#1</option>
-                        <option value="images/sbluxrest.webp">Ресторан#2</option>
-                        <option value="images/sbrest.webp">Дорогой ресторан</option>
+                        <option value="images/sbluxrest.webp">Дорогой ресторан</option>
                         <option value="images/sbcafe.webp">Кафе</option>
                         <option value="images/sbcoshop.webp">Кофейня</option>
                         <option value="images/sbbakery.webp">Пекарня</option>
@@ -1624,8 +1646,6 @@ Email: oki.dsgn@gmail.com
                         <option value="images/sbexb.webp">Выставочное пространство</option>                      
                         <option value="images/nostalgia.webp">Ностальгия</option> 
                         <option value="images/bkids.webp">Детский тариф</option>
-                        <option value="images/romantica.webp">Романтическая атмосфера</option>
-                        <option value="images/summervibe.webp">Летний вайб</option>
                     </select>
 
                     <div class="slide-buttons">
@@ -1927,10 +1947,68 @@ Email: oki.dsgn@gmail.com
                     <label class="menu-label">Доп. услуга (цена):</label>
                     <input class="zvuk-input" type="number" id="summaryManualPrice" placeholder="0" oninput="updateCurrentSlide()">
 
+                    <label class="menu-label" style="margin-top:16px;">Комментарий:</label>
+                    <input class="zvuk-input" type="text" id="summaryComment" placeholder="Введите комментарий">
 
                     <div class="slide-buttons">
                         <button class="zvuk-button zvuk-button--primary" onclick="addSlide('summary')">Добавить</button>
                         <button class="zvuk-button zvuk-button--secondary" onclick="removeSlide('summary')">Удалить</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- НОВАЯ ВКЛАДКА "ДОПОЛНИТЕЛЬНО (ТЕКСТ)" ПОСЛЕ ИТОГОВ -->
+            <div class="menu-section" id="section-dop">
+                <div class="menu-header" onclick="toggleMenu(this, 'dop')">
+                    <span class="menu-section-header">Дополнительно</span>
+                    <span class="toggle-button">+</span>
+                </div>
+                <div class="menu-content">
+                    <label class="menu-label">Текст на слайде:</label>
+                    <textarea class="zvuk-input" id="dopText" rows="5" placeholder="Введите текст (можно также печатать прямо на слайде)"></textarea>
+
+                    <label class="menu-label">Баннер:</label>
+                    <select class="zvuk-select" id="dopBanner">
+                        <option value="images/base.webp" selected>Базовый</option>
+                        <option value="images/action.webp">Акция</option>
+                        <option value="images/alldevice.webp">Девайсы</option>
+                        <option value="images/play.webp">Плеер</option>
+                        <option value="images/prime.webp" selected>Сберпрайм</option>
+                        <option value="images/sbbeauty.webp">Салон красоты</option>
+                        <option value="images/sbbeauty-laser.webp">Салон лазерной эпиляции</option>
+                        <option value="images/sbbeauty-nail.webp">Маникюрный салон</option>
+                        <option value="images/sbspa.webp">Спа</option>
+                        <option value="images/sbstom.webp">Стоматология</option>
+                        <option value="images/sbcowork.webp">Коворкинг</option>
+                        <option value="images/sbrest.webp">Ресторан#1</option>
+                        <option value="images/sbluxrest.webp">Дорогой ресторан</option>
+                        <option value="images/sbcafe.webp">Кафе</option>
+                        <option value="images/sbcoshop.webp">Кофейня</option>
+                        <option value="images/sbbakery.webp">Пекарня</option>
+                        <option value="images/sbfastfood.webp">Фастфуд</option>
+                        <option value="images/sbgrill.webp">Грильбар</option>                        
+                        <option value="images/sbpizza.webp">Пицца</option>
+                        <option value="images/sbsushi.webp">Суши</option>
+                        <option value="images/sbretail.webp">Магазин</option>
+                        <option value="images/sbmall.webp">Одежда</option>
+                        <option value="images/sbtc.webp">Торговый центр</option>
+                        <option value="images/sbkids.webp">Детский центр</option>
+                        <option value="images/sbfitnes.webp">Фитнес</option> 
+                        <option value="images/sbbarber.webp">Барбершоп</option>
+                        <option value="images/sbjew.webp">Ювелирный салон</option>
+                        <option value="images/sbned.webp">Недвижимость</option>
+                        <option value="images/sbauto.webp">Автодилеры</option>
+                        <option value="images/sbazs.webp">АЗС</option>
+                        <option value="images/sbhotel.webp">Отели</option>
+                        <option value="images/sbsocp.webp">Общ. пространства</option>
+                        <option value="images/sbexb.webp">Выставочное пространство</option>                      
+                        <option value="images/nostalgia.webp">Ностальгия</option> 
+                        <option value="images/bkids.webp">Детский тариф</option>
+                    </select>
+
+                    <div class="slide-buttons">
+                        <button class="zvuk-button zvuk-button--primary" onclick="addSlide('dop')">Добавить</button>
+                        <button class="zvuk-button zvuk-button--secondary" onclick="removeSlide('dop')">Удалить</button>
                     </div>
                 </div>
             </div>
@@ -1939,7 +2017,6 @@ Email: oki.dsgn@gmail.com
         
         <div class="action-buttons">
             <button class="zvuk-button zvuk-button--primary" onclick="saveAsPDF()">в PDF</button>
-            <button class="zvuk-button zvuk-button--ai" onclick="openLitePopup()"><img src="ai.svg" alt="AI"> Лайт (AI сборка)</button>
         </div>
     </div>
     
@@ -1960,32 +2037,26 @@ Email: oki.dsgn@gmail.com
         </div>
     </div>
 
-    <!-- Popup for Web Link (Logo) -->
+    <!-- Popup for Client Logo (File, Invert, Link) -->
     <div id="logo-link-popup" class="popup-input-container">
         <div class="popup-content-dark">
-            <h3>Укажите ссылку на логотип или сайт</h3>
-            <input type="text" id="logoLinkInput" placeholder="Скопируйте URLссылку на картинку логотипа с сайта">
+            <h3>Логотип клиента</h3>
+            
+            <label style="font-size: 13px; color: #9A9FA5; margin-bottom: -8px;">Загрузите файл логотипа:</label>
+            <input type="file" id="popupClientLogoUpload" accept="image/png, image/jpeg, image/svg+xml, image/webp">
+            <div id="popupLogoPreviewContainer"></div>
+            
+            <div style="display: flex; align-items: center; margin-top: -8px;">
+                <input type="checkbox" id="popupLogoInvert" checked style="width: auto; margin-right: 8px; cursor: pointer;">
+                <label for="popupLogoInvert" style="font-size: 14px; color: white; cursor: pointer; user-select: none;">Инвертировать (белый)</label>
+            </div>
+
+            <label style="font-size: 13px; color: #9A9FA5; margin-bottom: -8px;">или укажите ссылку на логотип:</label>
+            <input type="text" id="logoLinkInput" placeholder="https://..." title="Копируйте URL картинки">
+            
             <div class="popup-buttons">
                 <button id="logoLinkBtn" onclick="saveLogoLink()">ОК</button>
-                <button onclick="closeLogoLinkPopup()">Отмена</button>
-            </div>
-        </div>
-    </div>
-    
-    <!-- Popup for Lite AI Generator -->
-    <div id="lite-popup" class="popup-input-container">
-        <div class="popup-content-dark" style="max-width: 500px; width: 95%;">
-            <h3 style="color: var(--primary); display: flex; align-items: center; gap: 8px; margin-bottom: 5px;"><img src="ai.svg" alt="AI" style="width:20px;"> Лайт сборка (AI)</h3>
-            <p style="font-size: 13px; color: #9A9FA5; margin: 0 0 16px 0; line-height: 1.4;">Опишите, какое КП нужно собрать. Укажите менеджера, клиента (и сайт), нужные слайды, количество точек и оборудование. Вы можете ввести текст или наговорить его голосом.</p>
-            <div style="position: relative;">
-                <textarea id="liteInput" rows="6" placeholder="Например: Я Елена Петрова. Нужно собрать КП для бьюти салона (сайт beauty.ru). Добавь слайды: общая, тариф 10 точек, инструкция по акции, плейлист осенний, плееры девайсы (нужно 4 точки, плеер pri), видео кп и итог."></textarea>
-                <button id="micBtn" onclick="startDictation()" style="position: absolute; bottom: 10px; right: 10px; background: none; border: none; cursor: pointer; color: #9A9FA5; padding: 4px; transition: filter 0.3s;" title="Голосовой ввод">
-                    <img src="mic.svg" alt="Mic" style="width: 20px;">
-                </button>
-            </div>
-            <div class="popup-buttons" style="margin-top: 8px;">
-                <button id="liteSubmitBtn" onclick="processLiteRequest()">Собрать КП</button>
-                <button onclick="closeLitePopup()">Отмена</button>
+                <button onclick="closeLogoPopup()">Отмена</button>
             </div>
         </div>
     </div>
@@ -2101,15 +2172,6 @@ Email: oki.dsgn@gmail.com
             'images/fall.webp': 'https://zvuk-b2b.com'
         };
 
-        Object.keys(bannerLinks).forEach(key => {
-            if (key.endsWith('.webp')) {
-                const childKey = key.replace('.webp', '2.webp');
-                if (!bannerLinks[childKey]) {
-                    bannerLinks[childKey] = bannerLinks[key];
-                }
-            }
-        });
-
         const restrictedSections = {
             kz: ['partner', 'bprofile', 'event', 'artist', 'concept', 'creative', 'web', 'videokp'],
             rb: ['partner', 'premium', 'artist', 'web', 'bprofile', 'videokp']
@@ -2120,9 +2182,9 @@ Email: oki.dsgn@gmail.com
         let draggedSlideIndex = null;
         let dropTargetIndex = null;
         let globalClientLogo = null;
+        let globalClientLogoWhite = null;
         let isLogoInverted = true; 
         let currentRegion = 'ru';
-        let isRomanceEnabled = false;
         
         let ghostSlideType = null;
 
@@ -2262,11 +2324,6 @@ Email: oki.dsgn@gmail.com
                 popup.style.display = 'none';
                 blurOverlay.style.display = 'none';
             }, 2000);
-        }
-        
-        function toggleRomance() {
-            isRomanceEnabled = !isRomanceEnabled;
-            updateCurrentSlide();
         }
 
         function syncSidebar(type) {
@@ -2496,11 +2553,17 @@ Email: oki.dsgn@gmail.com
             return link;
         }
 
-        function openLogoLinkPopup() {
+        function openLogoPopup() {
+            const popupPreview = document.getElementById('popupLogoPreviewContainer');
+            if (globalClientLogo) {
+                popupPreview.innerHTML = `<img src="${globalClientLogo}" style="max-height: 40px; border: 1px solid var(--border); border-radius: 4px; object-fit: contain; filter: invert(1);">`;
+            } else {
+                popupPreview.innerHTML = '';
+            }
             document.getElementById('logo-link-popup').style.display = 'flex';
         }
 
-        function closeLogoLinkPopup() {
+        function closeLogoPopup() {
             document.getElementById('logo-link-popup').style.display = 'none';
         }
 
@@ -2539,7 +2602,10 @@ Email: oki.dsgn@gmail.com
 
         async function saveLogoLink() {
             const inputVal = document.getElementById('logoLinkInput').value.trim();
-            if (!inputVal) return;
+            if (!inputVal) {
+                closeLogoPopup();
+                return;
+            }
 
             const btn = document.getElementById('logoLinkBtn');
             const originalBtnText = btn.textContent;
@@ -2556,7 +2622,7 @@ Email: oki.dsgn@gmail.com
                 if (url.startsWith('data:') || url.match(/\.(jpeg|jpg|gif|png|webp|svg)(\?.*)?$/i)) {
                     const b64 = await convertImageToBase64(url);
                     setClientLogo(b64);
-                    closeLogoLinkPopup();
+                    closeLogoPopup();
                     return;
                 } 
                 
@@ -2569,7 +2635,7 @@ Email: oki.dsgn@gmail.com
                 if (data.status && data.status.content_type && data.status.content_type.startsWith('image/')) {
                     const b64 = await convertImageToBase64(url);
                     setClientLogo(b64);
-                    closeLogoLinkPopup();
+                    closeLogoPopup();
                     return;
                 }
 
@@ -2628,7 +2694,7 @@ Email: oki.dsgn@gmail.com
             } finally {
                 btn.textContent = originalBtnText;
                 btn.disabled = false;
-                closeLogoLinkPopup();
+                closeLogoPopup();
             }
         }
 
@@ -2649,10 +2715,10 @@ Email: oki.dsgn@gmail.com
             const urlString = url.toLowerCase();
             const fullText = `${urlString} ${title} ${description} ${keywords} ${ogDescription} ${headers} ${navText} ${bodyText}`;
             
-            analyzeLiteText(fullText); 
+            analyzeCategoryText(fullText); 
         }
         
-        function analyzeLiteText(text) {
+        function analyzeCategoryText(text) {
              const fullText = text.toLowerCase();
              let bestMatch = null;
              for (let item of categoryKeywordMap) {
@@ -2670,266 +2736,6 @@ Email: oki.dsgn@gmail.com
                  logoSelect.value = bestMatch.logo;
                  logoSelect.dispatchEvent(new Event('change'));
              }
-        }
-
-        function openLitePopup() {
-            document.getElementById('lite-popup').style.display = 'flex';
-        }
-
-        function closeLitePopup() {
-            document.getElementById('lite-popup').style.display = 'none';
-        }
-        
-        let dictationTimeout;
-        let isRecording = false;
-        let recognition;
-
-        function startDictation() {
-            if (window.hasOwnProperty('webkitSpeechRecognition')) {
-                if (isRecording && recognition) {
-                    recognition.stop();
-                    return;
-                }
-                
-                recognition = new webkitSpeechRecognition();
-                recognition.continuous = true;
-                recognition.interimResults = false;
-                recognition.lang = "ru-RU";
-                
-                const micBtn = document.getElementById('micBtn');
-                const micImg = micBtn.querySelector('img');
-                if(micImg) {
-                    micImg.style.filter = 'invert(48%) sepia(99%) saturate(405%) hue-rotate(124deg) brightness(94%) contrast(101%)';
-                }
-
-                recognition.start();
-                isRecording = true;
-
-                dictationTimeout = setTimeout(() => {
-                    if(isRecording && recognition) {
-                        recognition.stop();
-                    }
-                }, 40000);
-
-                recognition.onresult = function(e) {
-                    const input = document.getElementById('liteInput');
-                    let finalTranscript = '';
-                    for (let i = e.resultIndex; i < e.results.length; ++i) {
-                        if (e.results[i].isFinal) {
-                            finalTranscript += e.results[i][0].transcript + ' ';
-                        }
-                    }
-                    if(finalTranscript) {
-                        input.value += (input.value ? ' ' : '') + finalTranscript.trim();
-                    }
-                };
-                
-                recognition.onend = function() {
-                    isRecording = false;
-                    clearTimeout(dictationTimeout);
-                    if(micImg) micImg.style.filter = 'none';
-                };
-
-                recognition.onerror = function(e) {
-                    isRecording = false;
-                    clearTimeout(dictationTimeout);
-                    if(micImg) micImg.style.filter = 'none';
-                };
-            } else {
-                alert("Голосовой ввод не поддерживается в этом браузере. Вы можете использовать микрофон на клавиатуре.");
-            }
-        }
-
-        async function processLiteRequest() {
-            const text = document.getElementById('liteInput').value.trim();
-            if(!text) return;
-
-            const btn = document.getElementById('liteSubmitBtn');
-            const originalText = btn.innerHTML;
-            btn.innerHTML = 'Анализирую... <span style="display:inline-block; animation: dots 1.5s infinite;"></span>';
-            btn.disabled = true;
-
-            try {
-                const apiKey = ""; 
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-
-                const prompt = `
-                You are an AI assistant for a presentation configuration tool. 
-                Parse the following user request in Russian and output ONLY a JSON object.
-                
-                User request: "${text}"
-                
-                JSON Schema to follow:
-                {
-                    "managerSearchTerm": "Маша Иванова",
-                    "clientUrl": "website.com",
-                    "categoryKeyword": "beauty",
-                    "slidesToAdd": ["general", "pricing", "instruction", "summary"],
-                    "isPromoAction": true,
-                    "playlistType": "rawe",
-                    "playerType": "pri",
-                    "hardwareQty": 4
-                }`;
-
-                const payload = {
-                    contents: [{ parts: [{ text: prompt }] }],
-                    generationConfig: { responseMimeType: "application/json" }
-                };
-
-                let response;
-                let retries = 5;
-                let delay = 1000;
-                for (let i = 0; i < retries; i++) {
-                    try {
-                        response = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
-                        if (response.ok) break;
-                    } catch (e) {}
-                    await new Promise(r => setTimeout(r, delay));
-                    delay *= 2;
-                }
-
-                if(!response || !response.ok) {
-                    throw new Error("API request failed");
-                }
-
-                const data = await response.json();
-                const resultText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-                if(!resultText) throw new Error("No text in response");
-                
-                let jsonStr = resultText.replace(/```json/gi, '').replace(/```/g, '').trim();
-                const config = JSON.parse(jsonStr);
-                await applyLiteConfig(config);
-
-            } catch(e) {
-                console.error("Error processing Lite request:", e);
-                console.log("Using fallback regex parser");
-                await applyFallbackLiteConfig(text);
-            } finally {
-                btn.innerHTML = originalText;
-                btn.disabled = false;
-                closeLitePopup();
-            }
-        }
-        
-        async function applyFallbackLiteConfig(text) {
-            const lowerText = text.toLowerCase();
-            const config = {
-                managerSearchTerm: "",
-                clientUrl: "",
-                categoryKeyword: lowerText,
-                slidesToAdd: [],
-                isPromoAction: lowerText.includes("акци"),
-                playlistType: lowerText.includes("рейв") ? "rawe" : (lowerText.includes("барбер") ? "barber" : (lowerText.includes("осен") ? "fall" : "georgia")),
-                playerType: (lowerText.includes("pri") || lowerText.includes("рпи")) ? "pri" : "android",
-                hardwareQty: 1
-            };
-
-            const names = ["иванова", "манькова", "горобец", "кропачев", "лукашина", "никулина", "хлебникова", "ким", "мелешко", "першина", "умнов", "фармонов", "сидорова", "чугунов", "чубак", "тарасевич", "степанова", "добролюбов", "кириллова", "григорьев", "антакова", "щепочкина", "танасевич", "король", "засимович"];
-            for (let name of names) {
-                if (lowerText.includes(name)) {
-                    config.managerSearchTerm = name;
-                    break;
-                }
-            }
-
-            const urlMatch = text.match(/https?:\/\/[^\s]+/);
-            if(urlMatch) config.clientUrl = urlMatch[0];
-
-            const qtyMatch = text.match(/(\d+)\s*(точе?к|точк|зон)/);
-            if (qtyMatch) {
-                config.hardwareQty = parseInt(qtyMatch[1]);
-            }
-
-            const slideKeywords = {
-                'general': ['общ', 'лого', 'старт'],
-                'pricing': ['цен', 'тариф', 'точк', 'стоимост'],
-                'instruction': ['инструкц', 'подключ'],
-                'playlist': ['плейлист', 'музык'],
-                'devices': ['плеер', 'девайс', 'оборудован'],
-                'videokp': ['видео'],
-                'summary': ['итог', 'смет']
-            };
-            
-            for (const [slide, keywords] of Object.entries(slideKeywords)) {
-                if (keywords.some(k => lowerText.includes(k))) {
-                    config.slidesToAdd.push(slide);
-                }
-            }
-
-            if (config.slidesToAdd.length === 0) {
-                config.slidesToAdd = ['general', 'pricing', 'summary'];
-            }
-            await applyLiteConfig(config);
-        }
-
-        async function applyLiteConfig(config) {
-            slides.length = 0; 
-            
-            if(config.managerSearchTerm) {
-                const managerSelect = document.getElementById('manager');
-                const options = Array.from(managerSelect.options);
-                const match = options.find(o => o.text.toLowerCase().includes(config.managerSearchTerm.toLowerCase()));
-                if(match) {
-                    managerSelect.value = match.value;
-                    document.getElementById('manager-search').value = match.text;
-                    managerSelect.dispatchEvent(new Event('change'));
-                }
-            }
-
-            if(config.hardwareQty) {
-                document.getElementById('summaryHardwareQty').value = config.hardwareQty;
-                document.getElementById('summaryZoneCount').value = config.hardwareQty;
-                
-                if (config.hardwareQty === 1) {
-                    document.getElementById('price1').checked = true;
-                } else if (config.hardwareQty > 1 && config.hardwareQty < 10) {
-                    document.getElementById('price3').checked = true;
-                } else {
-                    document.getElementById('price10plus').checked = true;
-                }
-                document.getElementById('price1').dispatchEvent(new Event('change'));
-            }
-
-            if(config.playerType === 'pri') {
-                document.getElementById('playerPri').checked = true;
-            } else {
-                document.getElementById('playerAndroid').checked = true;
-            }
-            document.getElementById('playerAndroid').dispatchEvent(new Event('change'));
-
-            if(config.isPromoAction) {
-                document.getElementById('instructionBanner').value = 'images/action.webp';
-                document.getElementById('instructionBanner').dispatchEvent(new Event('change'));
-            }
-
-            if (config.playlistType) {
-                const plSelect = document.getElementById('playlist');
-                if (config.playlistType === 'rawe') plSelect.value = 'images/rawe.webp';
-                else if (config.playlistType === 'barber') plSelect.value = 'images/barber-audio.webp';
-                else if (config.playlistType === 'fall') plSelect.value = 'images/fall.webp';
-                else plSelect.value = 'images/georgia-audio.webp';
-                plSelect.dispatchEvent(new Event('change'));
-            }
-
-            if (config.categoryKeyword) {
-                analyzeLiteText(config.categoryKeyword);
-            }
-
-            if (config.clientUrl) {
-                document.getElementById('logoLinkInput').value = config.clientUrl;
-                saveLogoLink(); 
-            }
-
-            if(config.slidesToAdd && config.slidesToAdd.length > 0) {
-                config.slidesToAdd.forEach(slideType => {
-                    addSlide(slideType);
-                });
-            }
-            
-            updateSlideNumbers();
-            if(slides.length > 0) {
-                showSlide(slides.length); 
-            }
         }
 
         function editSummaryZones() {
@@ -2964,7 +2770,7 @@ Email: oki.dsgn@gmail.com
         };
         
         function editHardwareCost() {
-            alert("Пожалуйста, измените стоимость плееров в разделе меню 'Сервис -> Девайсы' или количество в настройках итогового предложения.");
+            alert("Пожалуйста, измените стоимость плееров в разделе меню 'Сервис -> Плееры' или количество в настройках итогового предложения.");
         }
 
         function getSummaryDates(months = 12) {
@@ -2980,8 +2786,6 @@ Email: oki.dsgn@gmail.com
                 end: formatDate(end)
             };
         }
-
-        let globalClientLogoWhite = null;
 
         function generateWhiteLogo(src) {
             if (!src) return Promise.resolve(null);
@@ -3017,12 +2821,10 @@ Email: oki.dsgn@gmail.com
             globalClientLogo = logoSrc;
             globalClientLogoWhite = await generateWhiteLogo(logoSrc);
             
-            const previewContainer = document.getElementById('clientLogoPreviewContainer');
-            if (logoSrc) {
-                previewContainer.innerHTML = `<img src="${logoSrc}" style="max-height: 40px; border: 1px solid var(--border); border-radius: 4px; object-fit: contain; filter: invert(1);">`;
-            } else {
-                previewContainer.innerHTML = '';
-            }
+            const popupPreviewContainer = document.getElementById('popupLogoPreviewContainer');
+            const previewHTML = logoSrc ? `<img src="${logoSrc}" style="max-height: 40px; border: 1px solid var(--border); border-radius: 4px; object-fit: contain; filter: invert(1);">` : '';
+            
+            if (popupPreviewContainer) popupPreviewContainer.innerHTML = previewHTML;
             
             const existingGeneralIndex = slides.findIndex(s => s.type === 'general');
             if (existingGeneralIndex !== -1) {
@@ -3039,7 +2841,17 @@ Email: oki.dsgn@gmail.com
         }
 
         function renderDraggableLogo(slideContainer) {
-            if (!globalClientLogo) return;
+            if (!globalClientLogo) {
+                const addLogoBtn = document.createElement('button');
+                addLogoBtn.className = 'add-logo-btn';
+                addLogoBtn.textContent = '+ Добавить лого клиента';
+                addLogoBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    openLogoPopup();
+                };
+                slideContainer.appendChild(addLogoBtn);
+                return;
+            }
 
             const wrapper = document.createElement('div');
             wrapper.className = 'logo-wrapper';
@@ -3050,7 +2862,7 @@ Email: oki.dsgn@gmail.com
             const clientLogoImg = document.createElement('img');
             clientLogoImg.id = 'clientLogo';
             
-            const isInverted = document.getElementById('logoInvert').checked;
+            const isInverted = document.getElementById('popupLogoInvert').checked;
             clientLogoImg.src = (isInverted && globalClientLogoWhite) ? globalClientLogoWhite : globalClientLogo;
             
             clientLogoImg.style.width = '100%';
@@ -3087,6 +2899,35 @@ Email: oki.dsgn@gmail.com
             slideContainer.appendChild(wrapper);
         }
 
+        function createEditableComment(inputId, placeholderText) {
+            const inputEl = document.getElementById(inputId);
+            const val = inputEl ? inputEl.value : '';
+            const div = document.createElement('div');
+            div.className = 'preview-comment';
+            if (val.trim() === '') {
+                div.classList.add('is-empty');
+            }
+            div.contentEditable = true;
+            div.setAttribute('data-placeholder', placeholderText || 'Добавить комментарий...');
+            div.textContent = val;
+
+            div.addEventListener('input', function() {
+                if (inputEl) {
+                    inputEl.value = this.innerText;
+                }
+                if (this.innerText.trim() === '') {
+                    this.classList.add('is-empty');
+                } else {
+                    this.classList.remove('is-empty');
+                }
+            });
+
+            div.addEventListener('mousedown', (e) => e.stopPropagation());
+            div.addEventListener('click', (e) => e.stopPropagation());
+
+            return div;
+        }
+
         function updateCurrentSlide() {
             const slideContainer = document.getElementById('currentSlide');
             
@@ -3118,7 +2959,7 @@ Email: oki.dsgn@gmail.com
             const bgImg = document.createElement('img');
             bgImg.className = 'preview-bg';
             
-            const createPrefixedImage = (originalPath, className, forceRegion = null, secondaryFallback = null) => {
+            const createPrefixedImage = (originalPath, className, forceRegion = null) => {
                 const img = document.createElement('img');
                 img.className = className;
                 const activeRegion = forceRegion || currentRegion;
@@ -3130,19 +2971,9 @@ Email: oki.dsgn@gmail.com
                     const prefixedSrc = parts.join('/') + '/' + prefix + fileName;
                     
                     img.src = prefixedSrc;
-                    
-                    let onerrorStr = `this.removeAttribute('onerror');`; 
-                    if (secondaryFallback) {
-                        onerrorStr += `this.setAttribute('onerror', "this.removeAttribute('onerror'); this.src='${secondaryFallback}';");`;
-                    }
-                    onerrorStr += `this.src='${originalPath}';`;
-                    img.setAttribute('onerror', onerrorStr);
-
+                    img.setAttribute('onerror', `this.removeAttribute('onerror'); this.src='${originalPath}';`);
                 } else {
                     img.src = originalPath;
-                    if (secondaryFallback) {
-                         img.setAttribute('onerror', `this.removeAttribute('onerror'); this.src='${secondaryFallback}';`);
-                    }
                 }
                 return img;
             }
@@ -3151,13 +2982,6 @@ Email: oki.dsgn@gmail.com
                 case 'general':
                     bgImg.src = bgImage;
                     slideContainer.appendChild(bgImg);
-                    
-                    if (isRomanceEnabled) {
-                        const loveImg = document.createElement('img');
-                        loveImg.className = 'romance-overlay';
-                        loveImg.src = 'images/love2.webp';
-                        slideContainer.appendChild(loveImg);
-                    }
 
                     const bannerVal = document.getElementById('banner').value;
                     const bannerImg = createPrefixedImage(bannerVal, 'preview-banner');
@@ -3199,9 +3023,7 @@ Email: oki.dsgn@gmail.com
                     slideContainer.appendChild(bgImg);
                     
                     const baseBannerVal = document.getElementById('priceBanner').value; 
-                    const nicheBannerVal = baseBannerVal.replace('.webp', '2.webp');
-                    
-                    const priceBannerImg = createPrefixedImage(nicheBannerVal, 'preview-banner', null, baseBannerVal);
+                    const priceBannerImg = createPrefixedImage(baseBannerVal, 'preview-banner');
                     
                     const priceBannerLinkUrl = getLocalizedBannerLink(bannerLinks[baseBannerVal], domainSuffix);
                     const priceBannerLink = document.createElement('a');
@@ -3257,14 +3079,7 @@ Email: oki.dsgn@gmail.com
                         slideContainer.appendChild(phoneDiv);
                     }
                     
-                    const commentText = document.getElementById('comment').value;
-                    const commentDiv = document.createElement('div');
-                    commentDiv.className = 'preview-comment';
-                    if (commentText.trim() !== '') {
-                        commentDiv.textContent = commentText;
-                        commentDiv.classList.add('visible');
-                    }
-                    
+                    const commentDiv = createEditableComment('comment', 'Добавить комментарий...');
                     slideContainer.appendChild(commentDiv);
 
                     if (priceFormat === '1') {
@@ -3329,9 +3144,11 @@ Email: oki.dsgn@gmail.com
                         slideContainer.querySelector('.preview-price') : 
                         slideContainer.querySelector('.price-table');
                         
-                    if (targetEl && commentDiv.classList.contains('visible')) {
-                        const bottomPercent = ((targetEl.offsetTop + targetEl.offsetHeight) / slideContainer.offsetHeight) * 100;
-                        commentDiv.style.top = (bottomPercent + 2) + '%';
+                    if (targetEl) {
+                        setTimeout(() => {
+                            const bottomPercent = ((targetEl.offsetTop + targetEl.offsetHeight) / slideContainer.offsetHeight) * 100;
+                            commentDiv.style.top = (bottomPercent + 2) + '%';
+                        }, 0);
                     }
                     break;
                     
@@ -3367,6 +3184,38 @@ Email: oki.dsgn@gmail.com
                         4. Протестировать в течение 7 дней, оформить подписку.
                     `;
                     slideContainer.appendChild(instructionTextDiv);
+                    break;
+
+                case 'dop':
+                    bgImg.src = 'images/dop.webp';
+                    bgImg.setAttribute('onerror', "this.removeAttribute('onerror'); this.src='dop.webp';");
+                    slideContainer.appendChild(bgImg);
+
+                    const dopBannerVal = document.getElementById('dopBanner').value;
+                    const dopBannerImg = createPrefixedImage(dopBannerVal, 'preview-banner');
+                    
+                    const dopBannerLinkUrl = getLocalizedBannerLink(bannerLinks[dopBannerVal], domainSuffix);
+                    const dopBannerLink = document.createElement('a');
+                    dopBannerLink.href = dopBannerLinkUrl;
+                    dopBannerLink.target = '_blank';
+                    dopBannerLink.style.position = 'absolute';
+                    dopBannerLink.style.top = '0';
+                    dopBannerLink.style.right = '0';
+                    dopBannerLink.style.width = '35%';
+                    dopBannerLink.style.height = '100%';
+                    dopBannerLink.appendChild(dopBannerImg);
+                    slideContainer.appendChild(dopBannerLink);
+
+                    const dopTextDiv = document.createElement('div');
+                    dopTextDiv.className = 'custom-dop-text';
+                    dopTextDiv.contentEditable = true;
+                    dopTextDiv.innerText = document.getElementById('dopText').value;
+                    dopTextDiv.addEventListener('input', function() {
+                        document.getElementById('dopText').value = this.innerText;
+                    });
+                    dopTextDiv.addEventListener('mousedown', (e) => e.stopPropagation());
+                    dopTextDiv.addEventListener('click', (e) => e.stopPropagation());
+                    slideContainer.appendChild(dopTextDiv);
                     break;
                     
                 case 'creative':
@@ -3456,14 +3305,9 @@ Email: oki.dsgn@gmail.com
                     premiumPriceDiv2.textContent = formatPrice(document.getElementById('premiumPrice2').value) + ` ${currency}`; 
                     slideContainer.appendChild(premiumPriceDiv2);
                     
-                    const premiumCommentDiv = document.createElement('div');
-                    premiumCommentDiv.className = 'preview-comment';
-                    if (document.getElementById('premiumComment').value.trim() !== '') {
-                        premiumCommentDiv.textContent = document.getElementById('premiumComment').value;
-                        premiumCommentDiv.classList.add('visible');
-                        premiumCommentDiv.style.bottom = '5%'; 
-                        premiumCommentDiv.style.left = '3%';
-                    }
+                    const premiumCommentDiv = createEditableComment('premiumComment', 'Добавить комментарий...');
+                    premiumCommentDiv.style.bottom = '5%'; 
+                    premiumCommentDiv.style.left = '3%';
                     slideContainer.appendChild(premiumCommentDiv);
                     
                     const premiumBannerLink = document.createElement('a');
@@ -3607,13 +3451,8 @@ Email: oki.dsgn@gmail.com
                     videoPriceDiv.textContent = formatPrice(document.getElementById('videokpPrice').value) + ` ${currency}/мес.`;
                     slideContainer.appendChild(videoPriceDiv);
                     
-                    const videoCommentDiv = document.createElement('div');
-                    videoCommentDiv.className = 'preview-comment';
-                    if (document.getElementById('videokpComment').value.trim() !== '') {
-                        videoCommentDiv.textContent = document.getElementById('videokpComment').value;
-                        videoCommentDiv.classList.add('visible');
-                        videoCommentDiv.style.top = '72%';
-                    }
+                    const videoCommentDiv = createEditableComment('videokpComment', 'Добавить комментарий...');
+                    videoCommentDiv.style.top = '72%';
                     slideContainer.appendChild(videoCommentDiv);
                     break;
                 
@@ -3800,6 +3639,10 @@ Email: oki.dsgn@gmail.com
                     totalText.innerHTML = `Итого стоимость для ${zCount} зон вещания на период с ${dates.start} по ${dates.end}${discountText} составит <b><span class="editable-highlight" onclick="editSpecificPrice('price1Value', event)">${formatPrice(grandTotalYear)} ${currency}</span></b>`;
                     slideContainer.appendChild(totalText);
 
+                    const summaryCommentDiv = createEditableComment('summaryComment', 'Добавить комментарий...');
+                    summaryCommentDiv.style.top = '60%';
+                    slideContainer.appendChild(summaryCommentDiv);
+
                     if (includeHardware) {
                         const hardText = document.createElement('div');
                         hardText.className = 'summary-hardware-text';
@@ -3877,6 +3720,7 @@ Email: oki.dsgn@gmail.com
                 case 'general': newSlide = { type: 'general' }; break;
                 case 'pricing': newSlide = { type: 'pricing' }; break;
                 case 'instruction': newSlide = { type: 'instruction' }; break;
+                case 'dop': newSlide = { type: 'dop' }; break;
                 case 'app': newSlide = { type: 'app' }; break;
                 case 'creative': newSlide = { type: 'creative' }; break;
                 case 'playlist': newSlide = { type: 'playlist' }; break;
@@ -3909,6 +3753,10 @@ Email: oki.dsgn@gmail.com
             } else if (type === 'summary') {
                 const videoIndex = slides.findIndex(s => s.type === 'videokp');
                 if (videoIndex !== -1) slides.splice(videoIndex + 1, 0, newSlide);
+                else slides.push(newSlide);
+            } else if (type === 'dop') {
+                const summaryIndex = slides.findIndex(s => s.type === 'summary');
+                if (summaryIndex !== -1) slides.splice(summaryIndex + 1, 0, newSlide);
                 else slides.push(newSlide);
             } else {
                  slides.push(newSlide);
@@ -4054,6 +3902,7 @@ Email: oki.dsgn@gmail.com
                 if (window.innerWidth <= 768) {
                     slideContent.classList.add('pdf-render-mode');
                 }
+                slideContent.classList.add('pdf-render-mode');
 
                 slideContent.style.transform = 'none';
                 slideContent.classList.remove('zoomed');
@@ -4144,30 +3993,6 @@ Email: oki.dsgn@gmail.com
                 }
             });
         }
-        
-        function setClientLogo(logoSrc) {
-            globalClientLogo = logoSrc;
-            
-            const previewContainer = document.getElementById('clientLogoPreviewContainer');
-            if (logoSrc) {
-                previewContainer.innerHTML = `<img src="${logoSrc}" style="max-height: 40px; border: 1px solid var(--border); border-radius: 4px; object-fit: contain; filter: invert(1);">`;
-            } else {
-                previewContainer.innerHTML = '';
-            }
-            
-            const existingGeneralIndex = slides.findIndex(s => s.type === 'general');
-            if (existingGeneralIndex !== -1) {
-                if (currentSlideIndex !== existingGeneralIndex) {
-                    showSlide(existingGeneralIndex + 1);
-                } else {
-                    updateCurrentSlide();
-                }
-            } else {
-                ghostSlideType = 'general';
-                syncSidebar('general');
-                updateCurrentSlide();
-            }
-        }
 
         const syncInputs = (id1, id2) => {
             const el1 = document.getElementById(id1);
@@ -4182,15 +4007,15 @@ Email: oki.dsgn@gmail.com
             syncInputs('devicePriceAndroid', 'summaryDevicePriceAndroid');
             syncInputs('devicePricePri', 'summaryDevicePricePri');
 
-            document.querySelectorAll('#banner option, #priceBanner option, #instructionBanner option').forEach(option => {
+            document.querySelectorAll('#banner option, #priceBanner option, #instructionBanner option, #dopBanner option').forEach(option => {
                 let text = option.textContent.replace(/Статистика\s*/i, '').trim();
                 option.textContent = text.charAt(0).toUpperCase() + text.slice(1);
             });
             const inputsToUpdate = [
                 'banner', 'logos', 'manager', 'personalPhone', 'price1Value', 
                 'price3Value1', 'price3Value2', 'price3Value3', 'comment', 
-                'priceBanner', 'instructionBanner', 'playlist', 'premiumPrice1', 
-                'premiumPrice2', 'premiumComment', 'videokpPrice', 'videokpComment',
+                'priceBanner', 'instructionBanner', 'dopBanner', 'dopText', 'playlist', 'premiumPrice1', 
+                'premiumPrice2', 'premiumComment', 'videokpPrice', 'videokpComment', 'summaryComment',
                 'price1Label', 'price10plusHeader1', 'price10plusValue1',
                 'price10plusHeader2', 'price10plusValue2', 'price10plusHeader3', 'price10plusValue3',
                 'price3Header1', 'price3Header2', 'price3Header3',
@@ -4225,6 +4050,11 @@ Email: oki.dsgn@gmail.com
             });
 
             document.getElementById('logoInvert').addEventListener('change', function() {
+                document.getElementById('popupLogoInvert').checked = this.checked;
+                updateCurrentSlide();
+            });
+
+            document.getElementById('popupLogoInvert').addEventListener('change', function() {
                 updateCurrentSlide();
             });
 
@@ -4241,7 +4071,7 @@ Email: oki.dsgn@gmail.com
                 if(slides[currentSlideIndex] && slides[currentSlideIndex].type === 'summary') updateCurrentSlide();
             });
 
-            document.getElementById('clientLogoUpload').addEventListener('change', function(event) {
+            const handleLogoFileChange = (event) => {
                 const file = event.target.files[0];
                 if (file) {
                     const reader = new FileReader();
@@ -4250,7 +4080,10 @@ Email: oki.dsgn@gmail.com
                     };
                     reader.readAsDataURL(file);
                 }
-            });
+            };
+
+            document.getElementById('clientLogoUpload').addEventListener('change', handleLogoFileChange);
+            document.getElementById('popupClientLogoUpload').addEventListener('change', handleLogoFileChange);
 
             const managerSelect = document.getElementById('manager');
             const managerSearch = document.getElementById('manager-search');
