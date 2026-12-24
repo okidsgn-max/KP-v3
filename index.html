@@ -596,7 +596,7 @@ Email: oki.dsgn@gmail.com
             min-width: 20%;
             max-width: 61%;
             display: block; 
-            z-index: 10;
+            z-index: 20;
             box-shadow: none;
             outline: none;
             white-space: pre-wrap;
@@ -622,53 +622,33 @@ Email: oki.dsgn@gmail.com
             box-shadow: none;
         }
 
-        .pdf-render-mode .preview-comment.is-empty,
         .pdf-render-mode .preview-comment {
             outline: none !important;
             background-color: transparent !important;
-        }
-
-        .pdf-render-mode .preview-comment.is-empty::before {
-            content: "" !important;
-        }
-
-        .pdf-render-mode .preview-comment {
             display: block !important;
-        }
-        
-        .preview-comment:empty::before {
-            content: attr(data-placeholder);
-            color: rgba(217, 217, 217, 0.45);
-            font-style: italic;
-        }
-
-        .preview-comment:hover, .preview-comment:focus {
-            outline: 1px dashed rgba(255, 255, 255, 0.35);
-            padding: calc(3pt * var(--element-scale)) calc(6pt * var(--element-scale));
-            margin-left: calc(-6pt * var(--element-scale));
-        }
-
-        .preview-comment.is-empty {
-            background-color: transparent;
-            border: none;
-            box-shadow: none;
-        }
-
-        .pdf-render-mode .preview-comment.is-empty,
-        .pdf-render-mode .preview-comment {
-            outline: none !important;
-            background-color: transparent !important;
+            color: #D9D9D9 !important;
+            visibility: visible !important;
+            opacity: 1 !important;
         }
 
         .pdf-render-mode .preview-comment.is-empty {
             display: none !important;
         }
 
-        .pdf-render-mode .preview-comment {
-            display: block !important;
-            color: #D9D9D9 !important;
-            visibility: visible !important;
-            opacity: 1 !important;
+        .pdf-render-mode .preview-comment.is-empty::before {
+            content: "" !important;
+        }
+        
+        .price-table {
+            position: absolute;
+            top: 50%;
+            left: 3%;
+            width: 60%;
+            color: white;
+            border-collapse: collapse;
+            font-size: calc(9pt * var(--element-scale));
+            font-family: 'Inter', sans-serif;
+            transition: all var(--transition-medium);
         }
         
         .price-table th, .price-table td {
@@ -3055,11 +3035,14 @@ Email: oki.dsgn@gmail.com
                     managerLink.style.left = '3%';
                     managerLink.style.width = '58%';
                     managerLink.style.height = 'auto';
+                    managerLink.style.zIndex = '5';
                     managerLink.appendChild(managerImg);
                     slideContainer.appendChild(managerLink);
                     
                     const commentDiv = createEditableComment('comment', 'Добавить комментарий / условия...');
                     commentDiv.style.maxWidth = '61%';
+                    commentDiv.style.zIndex = '30';
+                    commentDiv.style.cursor = 'text';
                     slideContainer.appendChild(commentDiv);
 
                     if (priceFormat === '1') {
@@ -3124,11 +3107,11 @@ Email: oki.dsgn@gmail.com
                         slideContainer.querySelector('.preview-price') : 
                         slideContainer.querySelector('.price-table');
                         
-                    if (targetEl) {
-                        setTimeout(() => {
-                            const bottomPercent = ((targetEl.offsetTop + targetEl.offsetHeight) / slideContainer.offsetHeight) * 100;
-                            commentDiv.style.top = (bottomPercent + 2) + '%';
-                        }, 0);
+                    if (targetEl && slideContainer.offsetHeight > 0 && targetEl.offsetHeight > 0) {
+                        const bottomPercent = ((targetEl.offsetTop + targetEl.offsetHeight) / slideContainer.offsetHeight) * 100;
+                        commentDiv.style.top = (bottomPercent + 2) + '%';
+                    } else {
+                        commentDiv.style.top = (priceFormat === '1') ? '63%' : '65%';
                     }
                     break;
                     
